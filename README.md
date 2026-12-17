@@ -1,5 +1,14 @@
 # Immersion Reader
 
+The UI is English. Choose **No translation**, **Chinese**, or **Japanese** in the
+toolbar; the preference is saved locally. New lessons include both translations
+for titles, segment gists and vocabulary. Older lessons need Japanese fields added
+to `segments.json` and a rebuild; missing translations are marked unavailable.
+No translation hides translated passages but keeps English word definitions, IPA and audio.
+The compact summary shows words, segments and difficulty; build reports remain Chinese.
+Share the entire lesson folder (`index.html`, `app.js`, `style.css`, `audio/`),
+not HTML alone. Supported layouts are desktop windows at 1280px and 720px.
+
 Turn a long-form English article or transcript into a local static deep-reading page.
 
 [English](README.md) | [简体中文](README.zh.md)
@@ -26,14 +35,15 @@ Turn a long-form English article or transcript into a local static deep-reading 
 - No public local-agent CLI bridge.
 - No in-page agent server.
 
-Use the page's copy prompts with your local agent when you need help with a word, segment, summary, or transfer task.
+The reading page keeps playback, blind listening, offline definitions and Replay history.
+Recording, dictation, writing tasks, phrase lists, agent prompts and check-ins are removed.
 
 ## Selection Card Policy
 
-- Single-word selections can show an offline dictionary card.
-- 2-5 word phrases stay agent cards by default; the whole phrase meaning is often not the sum of word definitions.
-- Longer passage selections copy a deep-reading prompt for your local agent.
-- Clicking prepared chunks is different: authored chunks can still show their Chinese meaning and example sentence.
+- A single-word selection opens an offline dictionary card.
+- No translation uses English `def_en`; Chinese uses `def`; Japanese uses `def_ja`.
+- Multi-word selections remain normal browser selections without agent prompts.
+- Prepared hard phrases can still show their authored meaning.
 
 ## Try it first
 
@@ -66,12 +76,8 @@ Copy `skills/immersion-reader/` into `~/.claude/skills/` or your project `.claud
 ```bash
 python -m pytest -q
 python -m playwright install chromium
-python -m pytest tests/verify_browser.py tests/verify_ui_controls.py -q
+python -m pytest tests/test_translation_browser.py -q
 ```
-
-## Recording Privacy
-
-The shadowing recorder is session-only. Your voice never leaves memory. Close the tab and the recording is gone.
 
 ## License
 

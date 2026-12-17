@@ -17,12 +17,7 @@ SPEC_PATH = ROOT.parents[1] / "docs" / "superpowers" / "specs" / "2026-06-10-imm
 
 def test_required_storage_keys_are_named():
     for key in [
-        "ir_counts",
-        "ir_out",
-        "ir_transfer",
-        "ir_week",
         "ir_last",
-        "ir_basket",
         "ir_seen_terms",
         "ir_plays",
         "ir_rate",
@@ -64,7 +59,7 @@ def test_public_template_has_no_agent_bridge():
 
 
 def test_visual_contract_classes_exist():
-    for selector in [".study-card", ".seg", ".seg-head", ".icbtn", ".train-slot", ".blind-grid", ".basket-chip", ".heat-strip"]:
+    for selector in [".study-card", ".seg", ".seg-head", ".icbtn", ".blind-grid", ".heat-strip"]:
         assert selector in CSS
 
 
@@ -73,11 +68,6 @@ def test_s1_to_s9_functions_exist():
         "function enterBlind",
         "function exitBlind",
         "function playSeg",
-        "function askSegPrompt",
-        "function askWordPrompt",
-        "function basketPrompt",
-        "function transferPrompt",
-        "function retellPrompt",
         "function resetLesson",
         "function renderBlindGrid",
     ]:
@@ -107,43 +97,8 @@ def test_blind_mode_replaces_zh_button_with_reveal_button():
     assert '$("#zhBtn").classList.remove("hidden")' in APP
 
 
-def test_b1_to_b4_hooks_exist():
-    for token in [
-        "MediaRecorder",
-        "URL.revokeObjectURL",
-        "function startRecording",
-        "function renderRecordingControls",
-        "function enterDictation",
-        "function diffWords",
-        "ir_seen_terms",
-        "ir_plays",
-    ]:
-        assert token in APP
-
-
-def test_seg_head_icon_cap_is_documented_in_code():
-    assert "seg-head icon cap: 5" in APP
-
-
-def test_b4_heat_average_uses_all_segments():
-    assert "data.segments.map((_, i) => Number(state.plays[i]) || 0)" in APP
-    assert "vals.reduce((a, b) => a + b, 0) / vals.length" in APP
-
-
-def test_dictation_icon_matches_spec_and_train_slot_avoids_player():
-    assert 'data-dict="${i}">✍</button>' in APP
-    assert ".train-slot:not(:empty)" in CSS
-    assert "padding-bottom: 72px" in CSS
-
-
-def test_icon_buttons_do_not_replace_icon_text_for_copy_feedback():
-    assert 'button.classList.contains("icbtn")' in APP
-    assert 'button.classList.add("copied")' in APP
-    assert ".icbtn.copied" in CSS
-
-
 def test_popover_visual_contract():
-    for selector in [".pop-speak", ".pop-ipa", ".pop-eg", ".pop-meta", ".pop-seglink", ".ghost-ask"]:
+    for selector in [".pop-speak", ".pop-ipa", ".pop-eg", ".pop-meta", ".pop-seglink"]:
         assert selector in CSS, selector
     # 定位逻辑改为左对齐选区，不再水平居中盖字（positionPopover:602 现含 rect.width / 2）
     assert "rect.width / 2" not in APP
@@ -169,24 +124,6 @@ def test_agents_dynamic_content_robustness_rules():
         "kind",
     ]:
         assert token in AGENTS
-
-
-def test_selection_card_policy_is_documented_and_enforced():
-    agents_lower = AGENTS.lower()
-    for token in [
-        "single-word",
-        "2-5 word",
-        "agent card",
-        "passage selections",
-        "clicked chunks",
-    ]:
-        assert token in agents_lower
-    assert "Selection Card Policy" in README
-    assert "2-5 word phrases stay agent cards" in README
-    assert "划词卡策略" in README_ZH
-    assert "2-5 词词组保持 agent 卡" in README_ZH
-    assert "info.words === 1 ? lookupTerm" in APP
-    assert "info.words <= 3 ? lookupTerm" not in APP
 
 
 def test_capture_states_timing_contract():

@@ -136,9 +136,9 @@ def closeout(data: dict, out_dir: Path) -> str:
     page = (out_dir / "index.html").resolve().as_uri()
     lines = [
         f"学习页: {page}",
-        f"本课: {card['word_count']} 词 · 难度 {card['difficulty']} · 约 {card['estimated_days']} 天 · 主练: {card['main_practice']}",
-        "建议第一步: 打开页面, 点 开始盲听",
-        f"词典覆盖 {coverage['ratio']:.0%} ({coverage['covered']}/{coverage['total']})，划词未命中自动走问 agent",
+        f"本课: {card['word_count']} 词 · {len(data['segments'])} 段 · 难度 {card['difficulty']}",
+        "建议第一步: 打开页面, 点 Start listening 开始盲听",
+        f"词典覆盖 {coverage['ratio']:.0%} ({coverage['covered']}/{coverage['total']})，支持中日文及英文释义",
     ]
     if coverage["ratio"] < LEXICON_COVERAGE_WARN_THRESHOLD:
         lines.append(f"⚠ 词典覆盖低于 80%，缺 {len(coverage['missing'])} 词，建议补 lexicon 后再交付")

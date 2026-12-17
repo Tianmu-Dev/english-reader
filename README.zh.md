@@ -1,5 +1,13 @@
 # 英语沉浸阅读 (Immersion Reader)
 
+页面固定界面使用英文。工具栏提供 **No translation / Chinese / Japanese**
+三个选项，选择保存在本机。新课程同时生成中文和日文标题、段落大意及词义解释；
+旧课程需在 `segments.json` 中补充日文字段并重新构建，缺失翻译会明确提示。
+No translation 隐藏段落译文，但保留英文释义、音标和发音。
+顶部只显示词数、段数、难度，构建报告保留中文。
+分享课程时请保留 `index.html`、`app.js`、`style.css` 和 `audio/` 的目录结构，
+单独发送 HTML 不包含完整课程。目前支持 1280px 全屏和 720px 桌面半屏窗口。
+
 把英文长文或逐字稿编译成本地静态精读页。
 
 [English](README.md) | [简体中文](README.zh.md)
@@ -15,7 +23,7 @@
 - 产物是可离线打开的 HTML5 学习页。
 - 默认使用 Edge TTS 生成 mp3。
 - 朗读逐词高亮，读到哪亮到哪；点任意单词即从该词播放。
-- 页面内支持复制给本地 agent 问词、拆段、批改。
+- 保留播放、盲听、离线查词和 Replay history 回放热力。
 
 ## 这不是什么
 
@@ -26,14 +34,14 @@
 - 没有数据库。
 - 公开版不包含本地 agent CLI bridge。
 
-页面只提供复制 prompt。需要问词、拆段、批改或迁移输出时，复制后粘给你自己的本地 agent。
+已删除录音、听写、写作、词块列表、复制给 agent 和打卡功能。
 
 ## 划词卡策略
 
-- 单词划选可以显示离线词典卡。
-- 2-5 词词组保持 agent 卡；词组整体义经常不等于逐词义相加。
-- 更长选段复制精读 prompt，交给本地 agent 拆解。
-- 点击预设 chunk 是另一条路径：人工写好的 chunk 仍可显示中文含义和例句。
+- 单词划选显示离线词典卡。
+- No translation 使用英文 `def_en`，Chinese 使用 `def`，Japanese 使用 `def_ja`。
+- 多词或整段划选保持浏览器默认行为，不弹出 agent 提示。
+- 点击正文中预设的难词或短语，仍可查看对应语言的释义。
 
 ## 先体验再安装
 
@@ -66,12 +74,8 @@ python3 -m http.server 8770 --directory lessons/demo
 ```bash
 python -m pytest -q
 python -m playwright install chromium
-python -m pytest tests/verify_browser.py tests/verify_ui_controls.py -q
+python -m pytest tests/test_translation_browser.py -q
 ```
-
-## 录音隐私
-
-跟读录音只在当前页面内存里存在。不会上传, 不会写入磁盘。关闭页面后录音消失。
 
 ## License
 

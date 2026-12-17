@@ -4,9 +4,7 @@
   "required": [
     "meta",
     "voice",
-    "segments",
-    "chunks",
-    "patterns"
+    "segments"
   ],
   "additionalProperties": false,
   "properties": {
@@ -51,11 +49,7 @@
           "required": [
             "word_count",
             "segment_count",
-            "difficulty",
-            "estimated_days",
-            "main_practice",
-            "value_points",
-            "suggested_pace"
+            "difficulty"
           ],
           "additionalProperties": false,
           "properties": {
@@ -95,6 +89,10 @@
           }
         },
         "title_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title_ja": {
           "type": "string",
           "minLength": 1
         }
@@ -195,9 +193,21 @@
                 "def": {
                   "type": "string",
                   "minLength": 1
+                },
+                "def_ja": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "def_en": {
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
+          },
+          "ja": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -224,6 +234,10 @@
           "eg": {
             "type": "string",
             "minLength": 1
+          },
+          "ja": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -243,6 +257,10 @@
             "minLength": 1
           },
           "cn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ja": {
             "type": "string",
             "minLength": 1
           }
@@ -302,6 +320,14 @@
             "pattern": "^/.+/$"
           },
           "lemma": {
+            "type": "string",
+            "minLength": 1
+          },
+          "def_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "def_en": {
             "type": "string",
             "minLength": 1
           }

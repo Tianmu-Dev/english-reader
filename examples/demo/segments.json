@@ -9,15 +9,15 @@
     "study_card": {
       "word_count": 1280,
       "segment_count": 22,
-      "difficulty": "中高",
+      "difficulty": "Upper intermediate",
       "estimated_days": 3,
-      "main_practice": "盲听 + 影子跟读 + 工程表达迁移",
+      "main_practice": "Listening, shadowing and workplace writing",
       "value_points": [
-        "吃透可靠性工程核心词汇: surface area / error budget / graceful degradation",
-        "练习把概率系统讲清楚的工程长句",
-        "迁移到 design note / PR 描述 / standup 三种工作写作"
+        "Learn reliability vocabulary: surface area, error budget, graceful degradation",
+        "Explain complex systems with concrete engineering scenarios",
+        "Practice design notes, PR descriptions and standup updates"
       ],
-      "suggested_pace": "第 1 天 盲听全文 + 精读 §1-8 · 第 2 天 精读 §9-16 + 影子跟读 · 第 3 天 精读 §17-22 + 完成迁移任务"
+      "suggested_pace": "Day 1: listen and read segments 1–8. Day 2: read 9–16 and shadow. Day 3: read 17–22 and complete the writing task."
     }
   },
   "voice": {
@@ -36,17 +36,20 @@
         {
           "w": "reliable",
           "type": "word",
-          "def": "可靠的;可长期信任的"
+          "def": "可靠的;可长期信任的",
+          "def_en": "Working correctly and consistently enough to be trusted."
         },
         {
           "w": "interface",
           "type": "term",
-          "def": "接口;人与系统交互的边界"
+          "def": "接口;人与系统交互的边界",
+          "def_en": "The controls or boundaries through which a system is used."
         },
         {
           "w": "the hard way",
           "type": "idiom",
-          "def": "吃了亏才学会;通过教训"
+          "def": "吃了亏才学会;通过教训",
+          "def_en": "By experiencing difficulties or mistakes directly."
         }
       ]
     },
@@ -59,17 +62,20 @@
         {
           "w": "constraint",
           "type": "word",
-          "def": "约束;限制条件"
+          "def": "约束;限制条件",
+          "def_en": "A limit on what a system may do."
         },
         {
           "w": "fallback",
           "type": "term",
-          "def": "兜底方案;主路径失败后的备用路径"
+          "def": "兜底方案;主路径失败后的备用路径",
+          "def_en": "An alternative used when the preferred approach fails."
         },
         {
           "w": "deterministic",
           "type": "term",
-          "def": "确定性的;同输入必同输出"
+          "def": "确定性的;同输入必同输出",
+          "def_en": "Producing the same result for the same input."
         }
       ]
     },
@@ -82,17 +88,20 @@
         {
           "w": "surface area",
           "type": "term",
-          "def": "暴露面;系统对外承诺与入口的总和"
+          "def": "暴露面;系统对外承诺与入口的总和",
+          "def_en": "The total set of ways a system can be used or affected."
         },
         {
           "w": "blast radius",
           "type": "term",
-          "def": "故障波及面;出错时受影响的范围"
+          "def": "故障波及面;出错时受影响的范围",
+          "def_en": "The range of people or systems affected by a failure."
         },
         {
           "w": "scope",
           "type": "word",
-          "def": "范围;边界"
+          "def": "范围;边界",
+          "def_en": "To limit the extent of an action or responsibility."
         }
       ]
     },
@@ -105,17 +114,20 @@
         {
           "w": "probabilistic",
           "type": "term",
-          "def": "概率性的;输出带随机性"
+          "def": "概率性的;输出带随机性",
+          "def_en": "Based on probabilities rather than guaranteed outcomes."
         },
         {
           "w": "mediocre",
           "type": "word",
-          "def": "平庸的;不好不坏的"
+          "def": "平庸的;不好不坏的",
+          "def_en": "Only average and not particularly good."
         },
         {
           "w": "determinism",
           "type": "term",
-          "def": "确定性;行为完全可预测"
+          "def": "确定性;行为完全可预测",
+          "def_en": "The property of producing the same result from the same input."
         }
       ]
     },
@@ -128,17 +140,20 @@
         {
           "w": "narrow waist",
           "type": "term",
-          "def": "窄腰架构;两侧自由演化的薄中间层"
+          "def": "窄腰架构;两侧自由演化的薄中间层",
+          "def_en": "A small shared interface connecting more complex layers."
         },
         {
           "w": "vendor",
           "type": "word",
-          "def": "供应商"
+          "def": "供应商",
+          "def_en": "A company that supplies a product or service."
         },
         {
           "w": "protocol stack",
           "type": "term",
-          "def": "协议栈;分层网络协议体系"
+          "def": "协议栈;分层网络协议体系",
+          "def_en": "A set of communication protocols arranged in layers."
         }
       ]
     },
@@ -151,17 +166,20 @@
         {
           "w": "error budget",
           "type": "term",
-          "def": "错误预算;预先允许的失败配额"
+          "def": "错误预算;预先允许的失败配额",
+          "def_en": "The amount of failure a service is allowed within its reliability target."
         },
         {
           "w": "site reliability engineering",
           "type": "term",
-          "def": "站点可靠性工程(SRE)"
+          "def": "站点可靠性工程(SRE)",
+          "def_en": "Engineering work that keeps services dependable in operation."
         },
         {
           "w": "billing",
           "type": "word",
-          "def": "计费;账务"
+          "def": "计费;账务",
+          "def_en": "Calculating and charging what customers owe."
         }
       ]
     },
@@ -174,17 +192,20 @@
         {
           "w": "graceful degradation",
           "type": "term",
-          "def": "优雅降级;故障时平滑降低服务等级"
+          "def": "优雅降级;故障时平滑降低服务等级",
+          "def_en": "Reducing functionality safely when part of a system fails."
         },
         {
           "w": "cached",
           "type": "term",
-          "def": "缓存的;预先存好的"
+          "def": "缓存的;预先存好的",
+          "def_en": "Stored so it can be retrieved quickly later."
         },
         {
           "w": "candidate",
           "type": "word",
-          "def": "候选的"
+          "def": "候选的",
+          "def_en": "An option being considered for selection."
         }
       ]
     },
@@ -197,17 +218,20 @@
         {
           "w": "agent-native",
           "type": "term",
-          "def": "以 agent 为默认协作者的产品形态"
+          "def": "以 agent 为默认协作者的产品形态",
+          "def_en": "Designed from the start for software agents to use."
         },
         {
           "w": "division of labor",
           "type": "term",
-          "def": "分工"
+          "def": "分工",
+          "def_en": "Splitting work among people or components with different roles."
         },
         {
           "w": "babysitting",
           "type": "word",
-          "def": "当保姆;被迫全程盯防"
+          "def": "当保姆;被迫全程盯防",
+          "def_en": "Constantly supervising a system so it does not fail."
         }
       ]
     },
@@ -220,17 +244,20 @@
         {
           "w": "denominations",
           "type": "word",
-          "def": "面额;币值单位"
+          "def": "面额;币值单位",
+          "def_en": "Different units or values of money."
         },
         {
           "w": "asymmetry",
           "type": "word",
-          "def": "不对称"
+          "def": "不对称",
+          "def_en": "An important difference between two sides."
         },
         {
           "w": "conservative",
           "type": "word",
-          "def": "保守的;稳健的"
+          "def": "保守的;稳健的",
+          "def_en": "Cautious about risk and change."
         }
       ]
     },
@@ -243,17 +270,20 @@
         {
           "w": "Observability",
           "type": "term",
-          "def": "可观测性;从外部输出推断系统内部状态的能力"
+          "def": "可观测性;从外部输出推断系统内部状态的能力",
+          "def_en": "The ability to understand system behavior from its recorded outputs."
         },
         {
           "w": "plumbing",
           "type": "word",
-          "def": "管道工程;不起眼的底层设施"
+          "def": "管道工程;不起眼的底层设施",
+          "def_en": "The basic infrastructure that makes a system work."
         },
         {
           "w": "vibes",
           "type": "word",
-          "def": "感觉;直觉(非正式)"
+          "def": "感觉;直觉(非正式)",
+          "def_en": "Informal impressions not supported by precise evidence."
         }
       ]
     },
@@ -266,17 +296,20 @@
         {
           "w": "regress",
           "type": "word",
-          "def": "回归;退化到更差状态"
+          "def": "回归;退化到更差状态",
+          "def_en": "To become worse than an earlier version."
         },
         {
           "w": "dependency bump",
           "type": "term",
-          "def": "依赖版本升级"
+          "def": "依赖版本升级",
+          "def_en": "An update to a newer version of a software dependency."
         },
         {
           "w": "pin versions",
           "type": "term",
-          "def": "锁定版本;固定依赖版本号"
+          "def": "锁定版本;固定依赖版本号",
+          "def_en": "Fix dependencies to specific versions rather than updating automatically."
         }
       ]
     },
@@ -289,17 +322,20 @@
         {
           "w": "evaluation set",
           "type": "term",
-          "def": "评测集;用于检验模型行为的样本集合"
+          "def": "评测集;用于检验模型行为的样本集合",
+          "def_en": "A collection of examples used to test model behavior."
         },
         {
           "w": "synthetic",
           "type": "word",
-          "def": "合成的;人造的"
+          "def": "合成的;人造的",
+          "def_en": "Artificially created rather than taken from real use."
         },
         {
           "w": "tripwire",
           "type": "word",
-          "def": "绊线;触发警报的机关"
+          "def": "绊线;触发警报的机关",
+          "def_en": "A condition that triggers an alert or safeguard."
         }
       ]
     },
@@ -312,17 +348,20 @@
         {
           "w": "Latency",
           "type": "term",
-          "def": "延迟;请求到响应的耗时"
+          "def": "延迟;请求到响应的耗时",
+          "def_en": "The delay before a system responds."
         },
         {
           "w": "Streaming",
           "type": "term",
-          "def": "流式输出;边生成边返回"
+          "def": "流式输出;边生成边返回",
+          "def_en": "Delivering output continuously as it is produced."
         },
         {
           "w": "caching",
           "type": "term",
-          "def": "缓存;复用已计算的结果"
+          "def": "缓存;复用已计算的结果",
+          "def_en": "Storing results for faster reuse."
         }
       ]
     },
@@ -335,17 +374,20 @@
         {
           "w": "idempotent",
           "type": "term",
-          "def": "幂等的;重复执行结果不变"
+          "def": "幂等的;重复执行结果不变",
+          "def_en": "Having the same effect when repeated as when performed once."
         },
         {
           "w": "reversible",
           "type": "word",
-          "def": "可逆的;可撤销的"
+          "def": "可逆的;可撤销的",
+          "def_en": "Able to be undone safely."
         },
         {
           "w": "Dry runs",
           "type": "term",
-          "def": "干跑;只预演不实际执行"
+          "def": "干跑;只预演不实际执行",
+          "def_en": "Trial executions that show results without making real changes."
         }
       ]
     },
@@ -358,17 +400,20 @@
         {
           "w": "Autonomy",
           "type": "word",
-          "def": "自主权;独立行动的权限"
+          "def": "自主权;独立行动的权限",
+          "def_en": "Freedom to act without constant supervision."
         },
         {
           "w": "read-only",
           "type": "term",
-          "def": "只读;不可修改"
+          "def": "只读;不可修改",
+          "def_en": "Allowing information to be viewed but not changed."
         },
         {
           "w": "track record",
           "type": "idiom",
-          "def": "过往记录;实际表现历史"
+          "def": "过往记录;实际表现历史",
+          "def_en": "Past performance that provides evidence of reliability."
         }
       ]
     },
@@ -381,17 +426,20 @@
         {
           "w": "demo trap",
           "type": "term",
-          "def": "演示陷阱;演示效果与产品可靠性的鸿沟"
+          "def": "演示陷阱;演示效果与产品可靠性的鸿沟",
+          "def_en": "Mistaking an impressive demonstration for a dependable product."
         },
         {
           "w": "worst case",
           "type": "term",
-          "def": "最坏情况"
+          "def": "最坏情况",
+          "def_en": "The most harmful plausible outcome."
         },
         {
           "w": "narrowing",
           "type": "word",
-          "def": "收窄;缩小"
+          "def": "收窄;缩小",
+          "def_en": "Reducing the range or scope of something."
         }
       ]
     },
@@ -404,17 +452,20 @@
         {
           "w": "stakeholder",
           "type": "word",
-          "def": "利益相关方"
+          "def": "利益相关方",
+          "def_en": "Someone affected by or interested in a project."
         },
         {
           "w": "knob",
           "type": "word",
-          "def": "旋钮;可调参数"
+          "def": "旋钮;可调参数",
+          "def_en": "An adjustable setting that changes system behavior."
         },
         {
           "w": "test matrix",
           "type": "term",
-          "def": "测试矩阵;需覆盖的配置组合全集"
+          "def": "测试矩阵;需覆盖的配置组合全集",
+          "def_en": "The combinations of conditions that testing needs to cover."
         }
       ]
     },
@@ -427,17 +478,20 @@
         {
           "w": "refuses",
           "type": "word",
-          "def": "拒绝"
+          "def": "拒绝",
+          "def_en": "Will not agree to do something."
         },
         {
           "w": "failure modes",
           "type": "term",
-          "def": "失效模式;系统可能出错的方式"
+          "def": "失效模式;系统可能出错的方式",
+          "def_en": "The different ways a system can stop working correctly."
         },
         {
           "w": "vague",
           "type": "word",
-          "def": "模糊的;含糊不清的"
+          "def": "模糊的;含糊不清的",
+          "def_en": "Not clear or specific."
         }
       ]
     },
@@ -450,17 +504,20 @@
         {
           "w": "static lesson page",
           "type": "term",
-          "def": "静态学习页;无后端、可本地打开的课程页"
+          "def": "静态学习页;无后端、可本地打开的课程页",
+          "def_en": "A reading page that runs from files without a backend service."
         },
         {
           "w": "pretend to be",
           "type": "idiom",
-          "def": "伪装成;装作是"
+          "def": "伪装成;装作是",
+          "def_en": "To act as though something is true when it is not."
         },
         {
           "w": "noisier",
           "type": "word",
-          "def": "更嘈杂的"
+          "def": "更嘈杂的",
+          "def_en": "Containing more distracting or unreliable information."
         }
       ]
     },
@@ -473,17 +530,20 @@
         {
           "w": "blameless",
           "type": "word",
-          "def": "不追责的;对事不对人的"
+          "def": "不追责的;对事不对人的",
+          "def_en": "Focused on learning rather than assigning personal blame."
         },
         {
           "w": "outage",
           "type": "word",
-          "def": "停机事故;服务中断"
+          "def": "停机事故;服务中断",
+          "def_en": "A period when a service is unavailable."
         },
         {
           "w": "post-mortems",
           "type": "term",
-          "def": "事后复盘"
+          "def": "事后复盘",
+          "def_en": "Reviews conducted after an incident to understand its causes."
         }
       ]
     },
@@ -496,17 +556,20 @@
         {
           "w": "compounds",
           "type": "word",
-          "def": "复利式增长;不断累积放大"
+          "def": "复利式增长;不断累积放大",
+          "def_en": "Builds up and becomes stronger over time."
         },
         {
           "w": "flywheel",
           "type": "term",
-          "def": "飞轮;自我强化的增长循环"
+          "def": "飞轮;自我强化的增长循环",
+          "def_en": "A process that gains momentum as its effects reinforce each other."
         },
         {
           "w": "workflows",
           "type": "word",
-          "def": "工作流"
+          "def": "工作流",
+          "def_en": "Sequences of steps used to complete tasks."
         }
       ]
     },
@@ -519,12 +582,14 @@
         {
           "w": "narrowest",
           "type": "word",
-          "def": "最窄的"
+          "def": "最窄的",
+          "def_en": "Having the smallest possible range."
         },
         {
           "w": "build their day around",
           "type": "idiom",
-          "def": "把日常工作安排在……之上"
+          "def": "把日常工作安排在……之上",
+          "def_en": "To organize daily activities around something they rely on."
         }
       ]
     }
@@ -621,33 +686,39 @@
   "lexicon": {
     "abandon": {
       "def": "放弃;弃用",
-      "ipa": "/əˈbændən/"
+      "ipa": "/əˈbændən/",
+      "def_en": "To stop using or supporting something."
     },
     "accept": {
       "def": "接受",
-      "ipa": "/əkˈsɛpt/"
+      "ipa": "/əkˈsɛpt/",
+      "def_en": "To agree to receive or allow something."
     },
     "acceptable": {
       "lemma": "accept"
     },
     "access": {
       "def": "访问权限",
-      "ipa": "/ˈækˌsɛs/"
+      "ipa": "/ˈækˌsɛs/",
+      "def_en": "Permission or ability to use a system."
     },
     "accumulate": {
       "def": "累积",
-      "ipa": "/əˈkjumjəˌleɪt/"
+      "ipa": "/əˈkjumjəˌleɪt/",
+      "def_en": "To build up gradually over time."
     },
     "accumulated": {
       "lemma": "accumulate"
     },
     "act": {
       "def": "起作用",
-      "ipa": "/ækt/"
+      "ipa": "/ækt/",
+      "def_en": "To take action or have an effect."
     },
     "action": {
       "def": "操作;动作",
-      "ipa": "/ˈækʃən/"
+      "ipa": "/ˈækʃən/",
+      "def_en": "An operation performed by a person or system."
     },
     "actions": {
       "lemma": "action"
@@ -657,860 +728,1033 @@
     },
     "actual": {
       "def": "实际的",
-      "ipa": "/ˈæktʃuəl/"
+      "ipa": "/ˈæktʃuəl/",
+      "def_en": "Real, rather than expected or imagined."
     },
     "actually": {
       "def": "实际上",
-      "ipa": "/ˈæktʃuəli/"
+      "ipa": "/ˈæktʃuəli/",
+      "def_en": "In fact; in reality."
     },
     "add": {
       "def": "增加",
-      "ipa": "/æd/"
+      "ipa": "/æd/",
+      "def_en": "To include something extra."
     },
     "adds": {
       "lemma": "add"
     },
     "advance": {
       "def": "预先",
-      "ipa": "/ədˈvæns/"
+      "ipa": "/ədˈvæns/",
+      "def_en": "Before something happens, as in 'in advance'."
     },
     "agent": {
       "def": "代理;智能体",
-      "ipa": "/ˈeɪdʒənt/"
+      "ipa": "/ˈeɪdʒənt/",
+      "def_en": "Software that can take actions toward a goal."
     },
     "agent-native": {
       "def": "agent 原生",
-      "ipa": "/ˈeɪdʒənt ˈneɪtɪv/"
+      "ipa": "/ˈeɪdʒənt ˈneɪtɪv/",
+      "def_en": "Designed from the start for software agents to use."
     },
     "allow": {
       "def": "允许",
-      "ipa": "/əˈlaʊ/"
+      "ipa": "/əˈlaʊ/",
+      "def_en": "To permit an action."
     },
     "allowed": {
       "lemma": "allow"
     },
     "almost": {
       "def": "几乎",
-      "ipa": "/ˈɔlˌmoʊst/"
+      "ipa": "/ˈɔlˌmoʊst/",
+      "def_en": "Nearly, but not completely."
     },
     "always": {
       "def": "总是",
-      "ipa": "/ˈɔlˌweɪz/"
+      "ipa": "/ˈɔlˌweɪz/",
+      "def_en": "At every time; without exception."
     },
     "answer": {
       "def": "回答;答案",
-      "ipa": "/ˈænsər/"
+      "ipa": "/ˈænsər/",
+      "def_en": "A response or solution to a problem."
     },
     "answers": {
       "lemma": "answer"
     },
     "anything": {
       "def": "任何事",
-      "ipa": "/ˈɛniˌθɪŋ/"
+      "ipa": "/ˈɛniˌθɪŋ/",
+      "def_en": "Any thing at all."
     },
     "article": {
       "def": "文章",
-      "ipa": "/ˈɑrtɪkəl/"
+      "ipa": "/ˈɑrtɪkəl/",
+      "def_en": "A piece of writing on a particular topic."
     },
     "ask": {
       "def": "请求;询问",
-      "ipa": "/æsk/"
+      "ipa": "/æsk/",
+      "def_en": "To request information or action."
     },
     "asking": {
       "lemma": "ask"
     },
     "asymmetry": {
       "def": "不对称",
-      "ipa": "/eɪˈsɪmətri/"
+      "ipa": "/eɪˈsɪmətri/",
+      "def_en": "An important difference between two sides."
     },
     "attention": {
       "def": "注意力",
-      "ipa": "/əˈtɛnʃən/"
+      "ipa": "/əˈtɛnʃən/",
+      "def_en": "Mental effort directed toward something."
     },
     "audience": {
       "def": "观众",
-      "ipa": "/ˈɔdiəns/"
+      "ipa": "/ˈɔdiəns/",
+      "def_en": "The people watching or listening to a presentation."
     },
     "autonomy": {
       "def": "自主权",
-      "ipa": "/ɔˈtɑnəmi/"
+      "ipa": "/ɔˈtɑnəmi/",
+      "def_en": "Freedom to act without constant supervision."
     },
     "babysitting": {
       "def": "全程盯防",
-      "ipa": "/ˈbeɪbiˌsɪtɪŋ/"
+      "ipa": "/ˈbeɪbiˌsɪtɪŋ/",
+      "def_en": "Constantly supervising a system so it does not fail."
     },
     "back": {
       "def": "退回",
-      "ipa": "/bæk/"
+      "ipa": "/bæk/",
+      "def_en": "Toward an earlier place or condition."
     },
     "bad": {
       "def": "坏的;更差",
-      "ipa": "/bæd/"
+      "ipa": "/bæd/",
+      "def_en": "Harmful, unsuccessful, or unpleasant."
     },
     "balance": {
       "def": "余额;平衡",
-      "ipa": "/ˈbæləns/"
+      "ipa": "/ˈbæləns/",
+      "def_en": "An amount remaining in an account, or a stable trade-off."
     },
     "beat": {
       "def": "胜过",
-      "ipa": "/bit/"
+      "ipa": "/bit/",
+      "def_en": "To perform better than something else."
     },
     "behavior": {
       "def": "行为",
-      "ipa": "/bɪˈheɪvjər/"
+      "ipa": "/bɪˈheɪvjər/",
+      "def_en": "The way a person or system acts."
     },
     "belong": {
       "def": "属于",
-      "ipa": "/bɪˈlɔŋ/"
+      "ipa": "/bɪˈlɔŋ/",
+      "def_en": "To be part of a particular group or place."
     },
     "belongs": {
       "lemma": "belong"
     },
     "benchmark": {
       "def": "基准测试",
-      "ipa": "/ˈbentʃmɑrk/"
+      "ipa": "/ˈbentʃmɑrk/",
+      "def_en": "A test used to compare performance."
     },
     "best": {
       "def": "最佳的",
-      "ipa": "/bɛst/"
+      "ipa": "/bɛst/",
+      "def_en": "Better than all other choices."
     },
     "better": {
       "lemma": "good"
     },
     "beware": {
       "def": "当心",
-      "ipa": "/bɪˈwɛr/"
+      "ipa": "/bɪˈwɛr/",
+      "def_en": "Be careful about a possible danger."
     },
     "big": {
       "def": "大的",
-      "ipa": "/bɪg/"
+      "ipa": "/bɪg/",
+      "def_en": "Large in size or importance."
     },
     "bigger": {
       "lemma": "big"
     },
     "billing": {
       "def": "计费",
-      "ipa": "/ˈbɪlɪŋ/"
+      "ipa": "/ˈbɪlɪŋ/",
+      "def_en": "Calculating and charging what customers owe."
     },
     "blameless": {
       "def": "不追责的",
-      "ipa": "/ˈbleɪmləs/"
+      "ipa": "/ˈbleɪmləs/",
+      "def_en": "Focused on learning rather than assigning personal blame."
     },
     "boring": {
       "def": "朴素的;无聊的",
-      "ipa": "/ˈbɔrɪŋ/"
+      "ipa": "/ˈbɔrɪŋ/",
+      "def_en": "Ordinary and predictable rather than exciting."
     },
     "borrow": {
       "def": "借用",
-      "ipa": "/ˈbɑˌroʊ/"
+      "ipa": "/ˈbɑˌroʊ/",
+      "def_en": "To use something temporarily or adapt an existing idea."
     },
     "break": {
       "def": "破坏;出错",
-      "ipa": "/breɪk/"
+      "ipa": "/breɪk/",
+      "def_en": "To damage something or end a connection."
     },
     "breaks": {
       "lemma": "break"
     },
     "brilliant": {
       "def": "出色的",
-      "ipa": "/ˈbrɪljənt/"
+      "ipa": "/ˈbrɪljənt/",
+      "def_en": "Exceptionally clever or impressive."
     },
     "button": {
       "def": "按钮",
-      "ipa": "/ˈbʌtən/"
+      "ipa": "/ˈbʌtən/",
+      "def_en": "A visible control that performs an action when clicked."
     },
     "buttons": {
       "lemma": "button"
     },
     "cached": {
       "def": "已缓存的",
-      "ipa": "/kæʃt/"
+      "ipa": "/kæʃt/",
+      "def_en": "Stored so it can be retrieved quickly later."
     },
     "caching": {
       "def": "缓存",
-      "ipa": "/ˈkæʃɪŋ/"
+      "ipa": "/ˈkæʃɪŋ/",
+      "def_en": "Storing results for faster reuse."
     },
     "calculation": {
       "def": "计算",
-      "ipa": "/ˌkælkjəˈleɪʃən/"
+      "ipa": "/ˌkælkjəˈleɪʃən/",
+      "def_en": "The process of working out a numerical result."
     },
     "calm": {
       "def": "平静的",
-      "ipa": "/kɑm/"
+      "ipa": "/kɑm/",
+      "def_en": "Not anxious, excited, or chaotic."
     },
     "candidate": {
       "def": "候选项",
-      "ipa": "/ˈkændɪdət/"
+      "ipa": "/ˈkændɪdət/",
+      "def_en": "An option being considered for selection."
     },
     "cannot": {
       "def": "不能",
-      "ipa": "/ˈkænɑt/"
+      "ipa": "/ˈkænɑt/",
+      "def_en": "Is not able or permitted to."
     },
     "capability": {
       "def": "能力",
-      "ipa": "/ˌkeɪpəˈbɪləti/"
+      "ipa": "/ˌkeɪpəˈbɪləti/",
+      "def_en": "An ability to perform a particular task."
     },
     "carry": {
       "def": "承担",
-      "ipa": "/ˈkɛri/"
+      "ipa": "/ˈkɛri/",
+      "def_en": "To bear a responsibility or risk."
     },
     "catch": {
       "def": "捕捉;发现",
-      "ipa": "/kæʧ/"
+      "ipa": "/kæʧ/",
+      "def_en": "To detect a problem before it causes harm."
     },
     "cause": {
       "def": "原因",
-      "ipa": "/kɔz/"
+      "ipa": "/kɔz/",
+      "def_en": "The reason something happens."
     },
     "change": {
       "def": "变化;改动",
-      "ipa": "/ʧeɪnʤ/"
+      "ipa": "/ʧeɪnʤ/",
+      "def_en": "To become different, or a difference that occurs."
     },
     "changed": {
       "lemma": "change"
     },
     "changelog": {
       "def": "更新日志",
-      "ipa": "/ˈtʃeɪndʒlɔɡ/"
+      "ipa": "/ˈtʃeɪndʒlɔɡ/",
+      "def_en": "A record of changes made to software."
     },
     "cheap": {
       "def": "便宜的;低成本",
-      "ipa": "/ʧip/"
+      "ipa": "/ʧip/",
+      "def_en": "Requiring little money or effort."
     },
     "cheapest": {
       "lemma": "cheap"
     },
     "claim": {
       "def": "主张;断言",
-      "ipa": "/kleɪm/"
+      "ipa": "/kleɪm/",
+      "def_en": "A statement that something is true."
     },
     "close": {
       "def": "缩短;关闭",
-      "ipa": "/kloʊz/"
+      "ipa": "/kloʊz/",
+      "def_en": "To shut something or reduce a gap."
     },
     "closing": {
       "lemma": "close"
     },
     "code": {
       "def": "代码",
-      "ipa": "/koʊd/"
+      "ipa": "/koʊd/",
+      "def_en": "Instructions written for a computer."
     },
     "coin": {
       "def": "硬币",
-      "ipa": "/kɔɪn/"
+      "ipa": "/kɔɪn/",
+      "def_en": "A small piece of money; here a metaphor for trust."
     },
     "collect": {
       "def": "收集",
-      "ipa": "/kəˈlɛkt/"
+      "ipa": "/kəˈlɛkt/",
+      "def_en": "To gather things or information."
     },
     "collected": {
       "lemma": "collect"
     },
     "comfortable": {
       "def": "舒服的",
-      "ipa": "/ˈkʌmftərbəl/"
+      "ipa": "/ˈkʌmftərbəl/",
+      "def_en": "Feeling safe and at ease."
     },
     "compounds": {
       "def": "累积放大",
-      "ipa": "/kəmˈpaʊndz/"
+      "ipa": "/kəmˈpaʊndz/",
+      "def_en": "Builds up and becomes stronger over time."
     },
     "compromise": {
       "def": "妥协",
-      "ipa": "/ˈkɑmprəˌmaɪz/"
+      "ipa": "/ˈkɑmprəˌmaɪz/",
+      "def_en": "A choice that gives up something to gain something else."
     },
     "confidence": {
       "def": "置信度",
-      "ipa": "/ˈkɑnfədɛns/"
+      "ipa": "/ˈkɑnfədɛns/",
+      "def_en": "A measure of certainty about an answer."
     },
     "confident": {
       "def": "自信的",
-      "ipa": "/ˈkɑnfədənt/"
+      "ipa": "/ˈkɑnfədənt/",
+      "def_en": "Feeling or showing certainty."
     },
     "conservative": {
       "def": "保守的",
-      "ipa": "/kənˈsɝvətɪv/"
+      "ipa": "/kənˈsɝvətɪv/",
+      "def_en": "Cautious about risk and change."
     },
     "constraint": {
       "def": "约束",
-      "ipa": "/kənˈstreɪnt/"
+      "ipa": "/kənˈstreɪnt/",
+      "def_en": "A limit on what a system may do."
     },
     "control": {
       "def": "控制权",
-      "ipa": "/kənˈtroʊl/"
+      "ipa": "/kənˈtroʊl/",
+      "def_en": "The ability to direct or limit actions."
     },
     "courage": {
       "def": "勇气",
-      "ipa": "/ˈkɜrɪdʒ/"
+      "ipa": "/ˈkɜrɪdʒ/",
+      "def_en": "The willingness to act despite difficulty or fear."
     },
     "customer": {
       "def": "客户",
-      "ipa": "/ˈkʌstəmər/"
+      "ipa": "/ˈkʌstəmər/",
+      "def_en": "A person or organization using a paid product."
     },
     "customers": {
       "lemma": "customer"
     },
     "cut": {
       "def": "削减",
-      "ipa": "/kət/"
+      "ipa": "/kət/",
+      "def_en": "To reduce an amount or remove something."
     },
     "cutting": {
       "lemma": "cut"
     },
     "data": {
       "def": "数据",
-      "ipa": "/ˈdeɪtə/"
+      "ipa": "/ˈdeɪtə/",
+      "def_en": "Information stored or processed by a computer."
     },
     "decide": {
       "def": "决定",
-      "ipa": "/ˌdɪˈsaɪd/"
+      "ipa": "/ˌdɪˈsaɪd/",
+      "def_en": "To choose what to do."
     },
     "decides": {
       "lemma": "decide"
     },
     "decisive": {
       "def": "关键的",
-      "ipa": "/dɪˈsaɪsɪv/"
+      "ipa": "/dɪˈsaɪsɪv/",
+      "def_en": "Important enough to determine an outcome."
     },
     "deep": {
       "def": "深层的",
-      "ipa": "/dip/"
+      "ipa": "/dip/",
+      "def_en": "Thorough and detailed rather than superficial."
     },
     "deepest": {
       "lemma": "deep"
     },
     "delete": {
       "def": "删除",
-      "ipa": "/dɪˈlit/"
+      "ipa": "/dɪˈlit/",
+      "def_en": "To remove stored information."
     },
     "denominations": {
       "def": "面额单位",
-      "ipa": "/dɪˌnɑməˈneɪʃənz/"
+      "ipa": "/dɪˌnɑməˈneɪʃənz/",
+      "def_en": "Different units or values of money."
     },
     "deployment": {
       "def": "部署",
-      "ipa": "/dɪˈplɔɪmənt/"
+      "ipa": "/dɪˈplɔɪmənt/",
+      "def_en": "Making software available in its intended environment."
     },
     "deposit": {
       "def": "存入;记入",
-      "ipa": "/dɪˈpɑzət/"
+      "ipa": "/dɪˈpɑzət/",
+      "def_en": "To add an amount to an account."
     },
     "deposits": {
       "lemma": "deposit"
     },
     "deserve": {
       "def": "值得",
-      "ipa": "/dɪˈzərv/"
+      "ipa": "/dɪˈzərv/",
+      "def_en": "To be worthy of a particular treatment."
     },
     "design": {
       "def": "设计",
-      "ipa": "/dɪˈzaɪn/"
+      "ipa": "/dɪˈzaɪn/",
+      "def_en": "To plan how something will work or what it will achieve."
     },
     "destructive": {
       "def": "破坏性的",
-      "ipa": "/dɪˈstrʌktɪv/"
+      "ipa": "/dɪˈstrʌktɪv/",
+      "def_en": "Causing damage that may be hard to undo."
     },
     "determinism": {
       "def": "确定性",
-      "ipa": "/dɪˈtɝmɪnɪzəm/"
+      "ipa": "/dɪˈtɝmɪnɪzəm/",
+      "def_en": "The property of producing the same result from the same input."
     },
     "deterministic": {
       "def": "确定性的",
-      "ipa": "/dɪˌtɝməˈnɪstɪk/"
+      "ipa": "/dɪˌtɝməˈnɪstɪk/",
+      "def_en": "Producing the same result for the same input."
     },
     "die": {
       "def": "失败消亡",
-      "ipa": "/daɪ/"
+      "ipa": "/daɪ/",
+      "def_en": "To fail or cease to operate."
     },
     "dilute": {
       "def": "稀释",
-      "ipa": "/dɪˈlut/"
+      "ipa": "/dɪˈlut/",
+      "def_en": "To make something weaker or less concentrated."
     },
     "dilutes": {
       "lemma": "dilute"
     },
     "distance": {
       "def": "距离",
-      "ipa": "/ˈdɪstəns/"
+      "ipa": "/ˈdɪstəns/",
+      "def_en": "The gap between two things."
     },
     "diverge": {
       "def": "偏离",
-      "ipa": "/dɪˈvərʤ/"
+      "ipa": "/dɪˈvərʤ/",
+      "def_en": "To move away from an expected path or result."
     },
     "doc": {
       "def": "文档",
-      "ipa": "/dɑk/"
+      "ipa": "/dɑk/",
+      "def_en": "A document containing instructions or information."
     },
     "docs": {
       "lemma": "doc"
     },
     "documentation": {
       "def": "文档说明",
-      "ipa": "/ˌdɑkjəmenˈteɪʃən/"
+      "ipa": "/ˌdɑkjəmenˈteɪʃən/",
+      "def_en": "Written information explaining how a system works."
     },
     "double": {
       "def": "翻倍",
-      "ipa": "/ˈdəbəl/"
+      "ipa": "/ˈdəbəl/",
+      "def_en": "To become twice as large."
     },
     "doubles": {
       "lemma": "double"
     },
     "draft": {
       "def": "起草",
-      "ipa": "/dræft/"
+      "ipa": "/dræft/",
+      "def_en": "To write a first version for review."
     },
     "easier": {
       "lemma": "easy"
     },
     "easy": {
       "def": "容易的",
-      "ipa": "/ˈizi/"
+      "ipa": "/ˈizi/",
+      "def_en": "Not requiring much effort or difficulty."
     },
     "either": {
       "def": "也;任一",
-      "ipa": "/ˈiðər/"
+      "ipa": "/ˈiðər/",
+      "def_en": "One or the other of two possibilities."
     },
     "email": {
       "def": "邮件",
-      "ipa": "/iˈmeɪl/"
+      "ipa": "/iˈmeɪl/",
+      "def_en": "An electronic message."
     },
     "embarrassing": {
       "def": "尴尬的",
-      "ipa": "/ɪmˈbærəsɪŋ/"
+      "ipa": "/ɪmˈbærəsɪŋ/",
+      "def_en": "Causing discomfort because a mistake is visible."
     },
     "embarrassment": {
       "def": "尴尬",
-      "ipa": "/ɪmˈbærəsmənt/"
+      "ipa": "/ɪmˈbærəsmənt/",
+      "def_en": "Discomfort caused by an exposed mistake."
     },
     "end": {
       "def": "结束;终点",
-      "ipa": "/ɛnd/"
+      "ipa": "/ɛnd/",
+      "def_en": "To stop, or the point at which something stops."
     },
     "ends": {
       "lemma": "end"
     },
     "engineer": {
       "def": "工程师",
-      "ipa": "/ˌendʒəˈnɪr/"
+      "ipa": "/ˌendʒəˈnɪr/",
+      "def_en": "A person who designs or builds technical systems."
     },
     "engineers": {
       "lemma": "engineer"
     },
     "every": {
       "def": "每一个",
-      "ipa": "/ˈɛvəri/"
+      "ipa": "/ˈɛvəri/",
+      "def_en": "Each member of a group without exception."
     },
     "everything": {
       "def": "一切",
-      "ipa": "/ˈɛvriˌθɪŋ/"
+      "ipa": "/ˈɛvriˌθɪŋ/",
+      "def_en": "All the things involved."
     },
     "evidence": {
       "def": "证据",
-      "ipa": "/ˈevɪdəns/"
+      "ipa": "/ˈevɪdəns/",
+      "def_en": "Information that supports a conclusion."
     },
     "evolve": {
       "def": "演化",
-      "ipa": "/ɪˈvɑlv/"
+      "ipa": "/ɪˈvɑlv/",
+      "def_en": "To develop gradually over time."
     },
     "exactly": {
       "def": "正是",
-      "ipa": "/ɪɡˈzæktli/"
+      "ipa": "/ɪɡˈzæktli/",
+      "def_en": "Precisely; without a difference."
     },
     "example": {
       "def": "例子",
-      "ipa": "/ɪgˈzæmpəl/"
+      "ipa": "/ɪgˈzæmpəl/",
+      "def_en": "A specific case used to explain an idea."
     },
     "examples": {
       "lemma": "example"
     },
     "execute": {
       "def": "执行",
-      "ipa": "/ˈɛksəˌkjut/"
+      "ipa": "/ˈɛksəˌkjut/",
+      "def_en": "To carry out an instruction or action."
     },
     "executes": {
       "lemma": "execute"
     },
     "exist": {
       "def": "存在",
-      "ipa": "/ɪgˈzɪst/"
+      "ipa": "/ɪgˈzɪst/",
+      "def_en": "To be present or real."
     },
     "existed": {
       "lemma": "exist"
     },
     "expect": {
       "def": "预期",
-      "ipa": "/ɪkˈspɛkt/"
+      "ipa": "/ɪkˈspɛkt/",
+      "def_en": "To believe something is likely to happen."
     },
     "expectation": {
       "def": "预期",
-      "ipa": "/ˌɛkspɛkˈteɪʃən/"
+      "ipa": "/ˌɛkspɛkˈteɪʃən/",
+      "def_en": "A belief about what should happen."
     },
     "expectations": {
       "lemma": "expectation"
     },
     "explain": {
       "def": "解释",
-      "ipa": "/ɪkˈspleɪn/"
+      "ipa": "/ɪkˈspleɪn/",
+      "def_en": "To make something easier to understand."
     },
     "explains": {
       "lemma": "explain"
     },
     "explosion": {
       "def": "爆炸范围",
-      "ipa": "/ɪkˈsploʊʒən/"
+      "ipa": "/ɪkˈsploʊʒən/",
+      "def_en": "A sudden spread of damage or failure."
     },
     "expose": {
       "def": "暴露",
-      "ipa": "/ɪkˈspoʊz/"
+      "ipa": "/ɪkˈspoʊz/",
+      "def_en": "To make something visible or accessible."
     },
     "fail": {
       "def": "失败",
-      "ipa": "/feɪl/"
+      "ipa": "/feɪl/",
+      "def_en": "To stop working correctly or not achieve a goal."
     },
     "fails": {
       "lemma": "fail"
     },
     "failure": {
       "def": "失败;故障",
-      "ipa": "/ˈfeɪljər/"
+      "ipa": "/ˈfeɪljər/",
+      "def_en": "An event in which a system does not work as intended."
     },
     "failures": {
       "lemma": "failure"
     },
     "fall": {
       "def": "回退",
-      "ipa": "/fɔl/"
+      "ipa": "/fɔl/",
+      "def_en": "In 'fall back': to switch to a safer alternative."
     },
     "fallback": {
       "def": "兜底方案",
-      "ipa": "/ˈfɔlˌbæk/"
+      "ipa": "/ˈfɔlˌbæk/",
+      "def_en": "An alternative used when the preferred approach fails."
     },
     "fast": {
       "def": "快的",
-      "ipa": "/fæst/"
+      "ipa": "/fæst/",
+      "def_en": "Taking little time."
     },
     "fastest": {
       "lemma": "fast"
     },
     "feature": {
       "def": "功能;特性",
-      "ipa": "/ˈfitʃər/"
+      "ipa": "/ˈfitʃər/",
+      "def_en": "A particular ability offered by a product."
     },
     "features": {
       "lemma": "feature"
     },
     "feel": {
       "def": "感觉到",
-      "ipa": "/fil/"
+      "ipa": "/fil/",
+      "def_en": "To experience an emotion or impression."
     },
     "feels": {
       "lemma": "feel"
     },
     "fifty": {
       "def": "五十",
-      "ipa": "/ˈfɪfti/"
+      "ipa": "/ˈfɪfti/",
+      "def_en": "The number 50."
     },
     "file": {
       "def": "文件",
-      "ipa": "/faɪl/"
+      "ipa": "/faɪl/",
+      "def_en": "A named collection of stored information."
     },
     "files": {
       "lemma": "file"
     },
     "find": {
       "def": "发现",
-      "ipa": "/faɪnd/"
+      "ipa": "/faɪnd/",
+      "def_en": "To discover or come to have something."
     },
     "finish": {
       "def": "完成",
-      "ipa": "/ˈfɪnɪʃ/"
+      "ipa": "/ˈfɪnɪʃ/",
+      "def_en": "To complete an activity."
     },
     "finished": {
       "lemma": "finish"
     },
     "fire": {
       "def": "触发",
-      "ipa": "/faɪər/"
+      "ipa": "/faɪər/",
+      "def_en": "To activate a trigger or event."
     },
     "firing": {
       "lemma": "fire"
     },
     "first": {
       "def": "第一次;首先",
-      "ipa": "/fərst/"
+      "ipa": "/fərst/",
+      "def_en": "Before all others in time or order."
     },
     "five": {
       "def": "五个",
-      "ipa": "/faɪv/"
+      "ipa": "/faɪv/",
+      "def_en": "The number 5."
     },
     "fix": {
       "def": "修复",
-      "ipa": "/fɪks/"
+      "ipa": "/fɪks/",
+      "def_en": "To correct a problem."
     },
     "flag": {
       "def": "标记",
-      "ipa": "/flæg/"
+      "ipa": "/flæg/",
+      "def_en": "A marker or setting that controls behavior."
     },
     "flywheel": {
       "def": "飞轮效应",
-      "ipa": "/ˈflaɪˌwil/"
+      "ipa": "/ˈflaɪˌwil/",
+      "def_en": "A process that gains momentum as its effects reinforce each other."
     },
     "focus": {
       "def": "聚焦",
-      "ipa": "/ˈfoʊkɪs/"
+      "ipa": "/ˈfoʊkɪs/",
+      "def_en": "To direct attention toward a specific matter."
     },
     "focused": {
       "lemma": "focus"
     },
     "force": {
       "def": "迫使",
-      "ipa": "/fɔrs/"
+      "ipa": "/fɔrs/",
+      "def_en": "To make someone or something act in a particular way."
     },
     "forced": {
       "lemma": "force"
     },
     "forgive": {
       "def": "原谅",
-      "ipa": "/fərˈgɪv/"
+      "ipa": "/fərˈgɪv/",
+      "def_en": "To accept a mistake without permanently losing trust."
     },
     "format": {
       "def": "格式",
-      "ipa": "/ˈfɔrˌmæt/"
+      "ipa": "/ˈfɔrˌmæt/",
+      "def_en": "The structure in which information is presented."
     },
     "freely": {
       "def": "自由地",
-      "ipa": "/ˈfrili/"
+      "ipa": "/ˈfrili/",
+      "def_en": "Without unnecessary restrictions."
     },
     "friday": {
       "def": "周五",
-      "ipa": "/ˈfraɪˌdeɪ/"
+      "ipa": "/ˈfraɪˌdeɪ/",
+      "def_en": "The day after Thursday."
     },
     "friendly": {
       "def": "友好的",
-      "ipa": "/ˈfrɛndli/"
+      "ipa": "/ˈfrɛndli/",
+      "def_en": "Easy and pleasant to use or interact with."
     },
     "front": {
       "def": "前面",
-      "ipa": "/frənt/"
+      "ipa": "/frənt/",
+      "def_en": "The visible or user-facing part."
     },
     "full": {
       "def": "完整的",
-      "ipa": "/fʊl/"
+      "ipa": "/fʊl/",
+      "def_en": "Complete; containing everything required."
     },
     "function": {
       "def": "函数",
-      "ipa": "/ˈfʌŋkʃən/"
+      "ipa": "/ˈfʌŋkʃən/",
+      "def_en": "A named operation in a computer program."
     },
     "fund": {
       "def": "提供资金",
-      "ipa": "/fənd/"
+      "ipa": "/fənd/",
+      "def_en": "To provide money for something."
     },
     "funds": {
       "lemma": "fund"
     },
     "future": {
       "def": "未来",
-      "ipa": "/ˈfjutʃər/"
+      "ipa": "/ˈfjutʃər/",
+      "def_en": "The time that has not happened yet."
     },
     "generate": {
       "def": "生成",
-      "ipa": "/ˈdʒenəreɪt/"
+      "ipa": "/ˈdʒenəreɪt/",
+      "def_en": "To produce something automatically."
     },
     "generates": {
       "lemma": "generate"
     },
     "get": {
       "def": "获得;变得",
-      "ipa": "/gɪt/"
+      "ipa": "/gɪt/",
+      "def_en": "To obtain something or enter a condition."
     },
     "gets": {
       "lemma": "get"
     },
     "give": {
       "def": "给出",
-      "ipa": "/gɪv/"
+      "ipa": "/gɪv/",
+      "def_en": "To provide something to another person."
     },
     "go": {
       "def": "发生;变成",
-      "ipa": "/goʊ/"
+      "ipa": "/goʊ/",
+      "def_en": "To move, proceed, or develop."
     },
     "goal": {
       "def": "目标",
-      "ipa": "/goʊl/"
+      "ipa": "/goʊl/",
+      "def_en": "A result someone wants to achieve."
     },
     "goes": {
       "lemma": "go"
     },
     "good": {
       "def": "好的",
-      "ipa": "/gʊd/"
+      "ipa": "/gʊd/",
+      "def_en": "Useful, beneficial, or successful."
     },
     "grant": {
       "def": "授予",
-      "ipa": "/grænt/"
+      "ipa": "/grænt/",
+      "def_en": "To give a right or permission."
     },
     "granted": {
       "lemma": "grant"
     },
     "grow": {
       "def": "增长",
-      "ipa": "/groʊ/"
+      "ipa": "/groʊ/",
+      "def_en": "To increase in size or amount."
     },
     "half": {
       "def": "一半",
-      "ipa": "/hæf/"
+      "ipa": "/hæf/",
+      "def_en": "One of two equal parts."
     },
     "hand": {
       "def": "手;使用场景",
-      "ipa": "/hænd/"
+      "ipa": "/hænd/",
+      "def_en": "In 'at hand': currently being dealt with."
     },
     "hands": {
       "lemma": "hand"
     },
     "happen": {
       "def": "发生",
-      "ipa": "/ˈhæpən/"
+      "ipa": "/ˈhæpən/",
+      "def_en": "To take place."
     },
     "happens": {
       "lemma": "happen"
     },
     "hear": {
       "def": "听到",
-      "ipa": "/hir/"
+      "ipa": "/hir/",
+      "def_en": "To receive information through sound."
     },
     "heavier": {
       "lemma": "heavy"
     },
     "heavy": {
       "def": "繁重的",
-      "ipa": "/ˈhɛvi/"
+      "ipa": "/ˈhɛvi/",
+      "def_en": "Requiring substantial work or effort."
     },
     "help": {
       "def": "帮助",
-      "ipa": "/hɛlp/"
+      "ipa": "/hɛlp/",
+      "def_en": "To make an action or result easier."
     },
     "helps": {
       "lemma": "help"
     },
     "honest": {
       "def": "诚实的",
-      "ipa": "/ˈɑnəst/"
+      "ipa": "/ˈɑnəst/",
+      "def_en": "Truthful about abilities and limits."
     },
     "honestly": {
       "def": "如实地",
-      "ipa": "/ˈɑnəstli/"
+      "ipa": "/ˈɑnəstli/",
+      "def_en": "In a truthful and direct way."
     },
     "hour": {
       "def": "小时",
-      "ipa": "/aʊər/"
+      "ipa": "/aʊər/",
+      "def_en": "A period of sixty minutes."
     },
     "hours": {
       "lemma": "hour"
     },
     "human": {
       "def": "人类;真人",
-      "ipa": "/ˈhjumən/"
+      "ipa": "/ˈhjumən/",
+      "def_en": "A real person rather than software."
     },
     "idea": {
       "def": "想法",
-      "ipa": "/aɪˈdiə/"
+      "ipa": "/aɪˈdiə/",
+      "def_en": "A thought, plan, or proposed approach."
     },
     "idempotent": {
       "def": "幂等的",
-      "ipa": "/ˌaɪdəmˈpoʊtənt/"
+      "ipa": "/ˌaɪdəmˈpoʊtənt/",
+      "def_en": "Having the same effect when repeated as when performed once."
     },
     "ignore": {
       "def": "忽视",
-      "ipa": "/ˌɪgˈnɔr/"
+      "ipa": "/ˌɪgˈnɔr/",
+      "def_en": "To pay no attention to something."
     },
     "ignores": {
       "lemma": "ignore"
     },
     "important": {
       "def": "重要的",
-      "ipa": "/ɪmˈpɔrtənt/"
+      "ipa": "/ɪmˈpɔrtənt/",
+      "def_en": "Having a significant effect or value."
     },
     "impress": {
       "def": "打动",
-      "ipa": "/ˌɪmˈprɛs/"
+      "ipa": "/ˌɪmˈprɛs/",
+      "def_en": "To cause admiration."
     },
     "impresses": {
       "lemma": "impress"
     },
     "impressive": {
       "def": "令人印象深",
-      "ipa": "/ɪmˈpresɪv/"
+      "ipa": "/ɪmˈpresɪv/",
+      "def_en": "Making people admire an ability or result."
     },
     "information": {
       "def": "信息",
-      "ipa": "/ˌɪnfərˈmeɪʃən/"
+      "ipa": "/ˌɪnfərˈmeɪʃən/",
+      "def_en": "Facts or details that communicate meaning."
     },
     "input": {
       "def": "输入",
-      "ipa": "/ˈɪnpʊt/"
+      "ipa": "/ˈɪnpʊt/",
+      "def_en": "Data provided to a system."
     },
     "inputs": {
       "lemma": "input"
     },
     "inside": {
       "def": "内部",
-      "ipa": "/ˌɪnˈsaɪd/"
+      "ipa": "/ˌɪnˈsaɪd/",
+      "def_en": "Within a system or boundary."
     },
     "instead": {
       "def": "而不是",
-      "ipa": "/ˌɪnˈstɛd/"
+      "ipa": "/ˌɪnˈstɛd/",
+      "def_en": "As an alternative to something else."
     },
     "integration": {
       "def": "集成",
-      "ipa": "/ˌɪntəˈɡreɪʃən/"
+      "ipa": "/ˌɪntəˈɡreɪʃən/",
+      "def_en": "A connection that lets systems work together."
     },
     "interaction": {
       "def": "交互",
-      "ipa": "/ˌɪntərˈækʃən/"
+      "ipa": "/ˌɪntərˈækʃən/",
+      "def_en": "An exchange between a user and a system."
     },
     "interface": {
       "def": "界面",
-      "ipa": "/ˈɪntərfeɪs/"
+      "ipa": "/ˈɪntərfeɪs/",
+      "def_en": "The controls or boundaries through which a system is used."
     },
     "interfaces": {
       "lemma": "interface"
     },
     "internet": {
       "def": "互联网",
-      "ipa": "/ˈɪntərnet/"
+      "ipa": "/ˈɪntərnet/",
+      "def_en": "The worldwide network connecting computers."
     },
     "invite": {
       "def": "邀请进入",
-      "ipa": "/ˌɪnˈvaɪt/"
+      "ipa": "/ˌɪnˈvaɪt/",
+      "def_en": "To encourage or permit someone to participate."
     },
     "invited": {
       "lemma": "invite"
     },
     "involve": {
       "def": "涉及",
-      "ipa": "/ˌɪnˈvɑlv/"
+      "ipa": "/ˌɪnˈvɑlv/",
+      "def_en": "To include something as a necessary part."
     },
     "involved": {
       "lemma": "involve"
     },
     "isolation": {
       "def": "孤立状态",
-      "ipa": "/ˌaɪsəˈleɪʃən/"
+      "ipa": "/ˌaɪsəˈleɪʃən/",
+      "def_en": "Separation from normal surrounding conditions."
     },
     "job": {
       "def": "任务;职责",
-      "ipa": "/ʤɑb/"
+      "ipa": "/ʤɑb/",
+      "def_en": "A task or responsibility."
     },
     "judgment": {
       "def": "判断",
-      "ipa": "/ˈdʒʌdʒmənt/"
+      "ipa": "/ˈdʒʌdʒmənt/",
+      "def_en": "The ability to make a sensible decision."
     },
     "junior": {
       "def": "初级的",
-      "ipa": "/ˈʤunjər/"
+      "ipa": "/ˈʤunjər/",
+      "def_en": "Having less experience or lower rank."
     },
     "keep": {
       "def": "保持;兑现",
-      "ipa": "/kip/"
+      "ipa": "/kip/",
+      "def_en": "To maintain something or fulfill a promise."
     },
     "keeps": {
       "lemma": "keep"
@@ -1520,91 +1764,110 @@
     },
     "key": {
       "def": "密钥",
-      "ipa": "/ki/"
+      "ipa": "/ki/",
+      "def_en": "A value used to identify or authorize an operation."
     },
     "keys": {
       "lemma": "key"
     },
     "knob": {
       "def": "可调参数",
-      "ipa": "/nɑb/"
+      "ipa": "/nɑb/",
+      "def_en": "An adjustable setting that changes system behavior."
     },
     "know": {
       "def": "知道",
-      "ipa": "/noʊ/"
+      "ipa": "/noʊ/",
+      "def_en": "To have information or understanding."
     },
     "language": {
       "def": "语言",
-      "ipa": "/ˈlæŋɡwɪdʒ/"
+      "ipa": "/ˈlæŋɡwɪdʒ/",
+      "def_en": "A system of words used to communicate."
     },
     "large": {
       "def": "大的",
-      "ipa": "/lɑrʤ/"
+      "ipa": "/lɑrʤ/",
+      "def_en": "Big in size, number, or extent."
     },
     "last": {
       "def": "上一个",
-      "ipa": "/læst/"
+      "ipa": "/læst/",
+      "def_en": "Most recent, previous, or extending up to now."
     },
     "latency": {
       "def": "延迟",
-      "ipa": "/ˈleɪtənsi/"
+      "ipa": "/ˈleɪtənsi/",
+      "def_en": "The delay before a system responds."
     },
     "learn": {
       "def": "学会;学习",
-      "ipa": "/lərn/"
+      "ipa": "/lərn/",
+      "def_en": "To gain knowledge or improve through experience."
     },
     "learning": {
       "lemma": "learn"
     },
     "least": {
       "def": "最少",
-      "ipa": "/list/"
+      "ipa": "/list/",
+      "def_en": "The smallest amount or degree."
     },
     "less": {
       "def": "更少",
-      "ipa": "/lɛs/"
+      "ipa": "/lɛs/",
+      "def_en": "A smaller amount or degree."
     },
     "let": {
       "def": "让",
-      "ipa": "/lɛt/"
+      "ipa": "/lɛt/",
+      "def_en": "To allow something to happen."
     },
     "lets": {
       "lemma": "let"
     },
     "like": {
       "def": "像;喜欢",
-      "ipa": "/laɪk/"
+      "ipa": "/laɪk/",
+      "def_en": "Similar to; having the appearance of."
     },
     "local": {
       "def": "本地的",
-      "ipa": "/ˈloʊkəl/"
+      "ipa": "/ˈloʊkəl/",
+      "def_en": "Located on the user's own computer or nearby system."
     },
     "log": {
       "def": "记录日志",
-      "ipa": "/lɔg/"
+      "ipa": "/lɔg/",
+      "def_en": "To record events for later inspection."
     },
     "look": {
       "def": "看起来",
-      "ipa": "/lʊk/"
+      "ipa": "/lʊk/",
+      "def_en": "To appear a certain way or search for something."
     },
     "loudly": {
       "def": "明显地",
-      "ipa": "/ˈlaʊdli/"
+      "ipa": "/ˈlaʊdli/",
+      "def_en": "In a clearly noticeable way."
     },
     "low": {
       "def": "低的",
-      "ipa": "/loʊ/"
+      "ipa": "/loʊ/",
+      "def_en": "Small in amount or level."
     },
     "luxury": {
       "def": "奢侈品",
-      "ipa": "/ˈləgʒəri/"
+      "ipa": "/ˈləgʒəri/",
+      "def_en": "Something valuable but not essential."
     },
     "made": {
       "lemma": "make"
     },
     "make": {
       "def": "做出;使得",
-      "ipa": "/meɪk/"
+      "ipa": "/meɪk/",
+      "def_en": "To create something or cause a result."
     },
     "makes": {
       "lemma": "make"
@@ -1614,269 +1877,325 @@
     },
     "math": {
       "def": "算账;数学",
-      "ipa": "/mæθ/"
+      "ipa": "/mæθ/",
+      "def_en": "Calculation used to reason about quantities or costs."
     },
     "matter": {
       "def": "重要",
-      "ipa": "/ˈmætər/"
+      "ipa": "/ˈmætər/",
+      "def_en": "To be important or have an effect."
     },
     "matters": {
       "lemma": "matter"
     },
     "mature": {
       "def": "成熟的",
-      "ipa": "/məˈtʃʊr/"
+      "ipa": "/məˈtʃʊr/",
+      "def_en": "Well developed through experience."
     },
     "mean": {
       "def": "意味着",
-      "ipa": "/min/"
+      "ipa": "/min/",
+      "def_en": "To indicate or imply something."
     },
     "means": {
       "lemma": "mean"
     },
     "mediocre": {
       "def": "平庸的",
-      "ipa": "/ˌmidiˈoʊkər/"
+      "ipa": "/ˌmidiˈoʊkər/",
+      "def_en": "Only average and not particularly good."
     },
     "middle": {
       "def": "中间层",
-      "ipa": "/ˈmɪdəl/"
+      "ipa": "/ˈmɪdəl/",
+      "def_en": "Between the strongest and weakest positions."
     },
     "model": {
       "def": "模型",
-      "ipa": "/ˈmɑdəl/"
+      "ipa": "/ˈmɑdəl/",
+      "def_en": "A system trained to perform tasks, especially in AI."
     },
     "models": {
       "lemma": "model"
     },
     "moment": {
       "def": "时刻",
-      "ipa": "/ˈmoʊmənt/"
+      "ipa": "/ˈmoʊmənt/",
+      "def_en": "A short period or particular point in time."
     },
     "monday": {
       "def": "周一",
-      "ipa": "/ˈmənˌdeɪ/"
+      "ipa": "/ˈmənˌdeɪ/",
+      "def_en": "The day after Sunday."
     },
     "month": {
       "def": "月",
-      "ipa": "/mənθ/"
+      "ipa": "/mənθ/",
+      "def_en": "One of the twelve divisions of a year."
     },
     "months": {
       "lemma": "month"
     },
     "move": {
       "def": "移动;推进",
-      "ipa": "/muv/"
+      "ipa": "/muv/",
+      "def_en": "To change position or proceed to another step."
     },
     "narrowest": {
       "def": "最窄的",
-      "ipa": "/ˈnæroʊəst/"
+      "ipa": "/ˈnæroʊəst/",
+      "def_en": "Having the smallest possible range."
     },
     "narrowing": {
       "def": "收窄",
-      "ipa": "/ˈnæroʊɪŋ/"
+      "ipa": "/ˈnæroʊɪŋ/",
+      "def_en": "Reducing the range or scope of something."
     },
     "nature": {
       "def": "本质",
-      "ipa": "/ˈneɪʧər/"
+      "ipa": "/ˈneɪʧər/",
+      "def_en": "The essential qualities of something."
     },
     "need": {
       "def": "需要",
-      "ipa": "/nid/"
+      "ipa": "/nid/",
+      "def_en": "Something necessary, or to require something."
     },
     "negative": {
       "def": "负面的",
-      "ipa": "/ˈnɛgətɪv/"
+      "ipa": "/ˈnɛgətɪv/",
+      "def_en": "Unfavorable or below zero."
     },
     "new": {
       "def": "新的",
-      "ipa": "/nu/"
+      "ipa": "/nu/",
+      "def_en": "Recently created or different from what came before."
     },
     "next": {
       "def": "下一个",
-      "ipa": "/nɛkst/"
+      "ipa": "/nɛkst/",
+      "def_en": "Immediately following the present one."
     },
     "noisier": {
       "def": "更嘈杂的",
-      "ipa": "/ˈnɔɪziər/"
+      "ipa": "/ˈnɔɪziər/",
+      "def_en": "Containing more distracting or unreliable information."
     },
     "notice": {
       "def": "注意到",
-      "ipa": "/ˈnoʊtɪs/"
+      "ipa": "/ˈnoʊtɪs/",
+      "def_en": "To become aware of something."
     },
     "observability": {
       "def": "可观测性",
-      "ipa": "/əbˌzɝvəˈbɪləti/"
+      "ipa": "/əbˌzɝvəˈbɪləti/",
+      "def_en": "The ability to understand system behavior from its recorded outputs."
     },
     "often": {
       "def": "经常",
-      "ipa": "/ˈɔfən/"
+      "ipa": "/ˈɔfən/",
+      "def_en": "On many occasions."
     },
     "old": {
       "def": "老的",
-      "ipa": "/oʊld/"
+      "ipa": "/oʊld/",
+      "def_en": "Existing for a long time or belonging to an earlier version."
     },
     "one": {
       "def": "一个",
-      "ipa": "/wən/"
+      "ipa": "/wən/",
+      "def_en": "The number 1; a single person or thing."
     },
     "ones": {
       "lemma": "one"
     },
     "optimize": {
       "def": "优化",
-      "ipa": "/ˈɑptɪˌmaɪz/"
+      "ipa": "/ˈɑptɪˌmaɪz/",
+      "def_en": "To improve performance for a chosen goal."
     },
     "optimizes": {
       "lemma": "optimize"
     },
     "option": {
       "def": "选项",
-      "ipa": "/ˈɔpʃən/"
+      "ipa": "/ˈɔpʃən/",
+      "def_en": "One possible course of action."
     },
     "optional": {
       "def": "可选的",
-      "ipa": "/ˈɔpʃənəl/"
+      "ipa": "/ˈɔpʃənəl/",
+      "def_en": "Available to choose but not required."
     },
     "options": {
       "lemma": "option"
     },
     "organizational": {
       "def": "组织层面的",
-      "ipa": "/ˌɔrɡənəˈzeɪʃənəl/"
+      "ipa": "/ˌɔrɡənəˈzeɪʃənəl/",
+      "def_en": "Related to the way an organization operates."
     },
     "outage": {
       "def": "服务中断",
-      "ipa": "/ˈaʊtɪdʒ/"
+      "ipa": "/ˈaʊtɪdʒ/",
+      "def_en": "A period when a service is unavailable."
     },
     "output": {
       "def": "输出",
-      "ipa": "/ˈaʊtpʊt/"
+      "ipa": "/ˈaʊtpʊt/",
+      "def_en": "The result produced by a system."
     },
     "outputs": {
       "lemma": "output"
     },
     "outside": {
       "def": "外部",
-      "ipa": "/ˈaʊtˈsaɪd/"
+      "ipa": "/ˈaʊtˈsaɪd/",
+      "def_en": "Beyond the limits of a system or setting."
     },
     "owner": {
       "def": "负责人",
-      "ipa": "/ˈoʊnər/"
+      "ipa": "/ˈoʊnər/",
+      "def_en": "The person responsible for a task or component."
     },
     "pattern": {
       "def": "模式",
-      "ipa": "/ˈpætərn/"
+      "ipa": "/ˈpætərn/",
+      "def_en": "A recurring structure or way of doing something."
     },
     "people": {
       "def": "人们",
-      "ipa": "/ˈpipəl/"
+      "ipa": "/ˈpipəl/",
+      "def_en": "Human beings considered as a group."
     },
     "percent": {
       "def": "百分比",
-      "ipa": "/pərˈsent/"
+      "ipa": "/pərˈsent/",
+      "def_en": "One part in every hundred."
     },
     "perfection": {
       "def": "完美",
-      "ipa": "/pərˈfɛkʃən/"
+      "ipa": "/pərˈfɛkʃən/",
+      "def_en": "A state with no mistakes or flaws."
     },
     "permission": {
       "def": "权限",
-      "ipa": "/pərˈmɪʃən/"
+      "ipa": "/pərˈmɪʃən/",
+      "def_en": "Authorization to perform an action."
     },
     "permissions": {
       "lemma": "permission"
     },
     "pick": {
       "def": "选择",
-      "ipa": "/pɪk/"
+      "ipa": "/pɪk/",
+      "def_en": "To choose one option."
     },
     "plainly": {
       "def": "明白地",
-      "ipa": "/ˈpleɪnli/"
+      "ipa": "/ˈpleɪnli/",
+      "def_en": "Clearly and without unnecessary complexity."
     },
     "platform": {
       "def": "平台",
-      "ipa": "/ˈplætˌfɔrm/"
+      "ipa": "/ˈplætˌfɔrm/",
+      "def_en": "A technical foundation on which applications operate."
     },
     "plumbing": {
       "def": "底层管道",
-      "ipa": "/ˈplʌmɪŋ/"
+      "ipa": "/ˈplʌmɪŋ/",
+      "def_en": "The basic infrastructure that makes a system work."
     },
     "point": {
       "def": "要点;目的",
-      "ipa": "/pɔɪnt/"
+      "ipa": "/pɔɪnt/",
+      "def_en": "The main idea or message being expressed."
     },
     "possible": {
       "def": "可能的",
-      "ipa": "/ˈpɑsəbəl/"
+      "ipa": "/ˈpɑsəbəl/",
+      "def_en": "Able to happen or be done."
     },
     "post-mortems": {
       "def": "事后复盘",
-      "ipa": "/ˌpoʊstˈmɔrtəmz/"
+      "ipa": "/ˌpoʊstˈmɔrtəmz/",
+      "def_en": "Reviews conducted after an incident to understand its causes."
     },
     "practice": {
       "def": "练习",
-      "ipa": "/ˈpræktɪs/"
+      "ipa": "/ˈpræktɪs/",
+      "def_en": "An activity repeated to develop skill."
     },
     "predictably": {
       "def": "可预期地",
-      "ipa": "/prɪˈdɪktəbli/"
+      "ipa": "/prɪˈdɪktəbli/",
+      "def_en": "In a way that can be expected in advance."
     },
     "preparation": {
       "def": "准备工作",
-      "ipa": "/ˌprepəˈreɪʃən/"
+      "ipa": "/ˌprepəˈreɪʃən/",
+      "def_en": "Work done before an activity begins."
     },
     "present": {
       "def": "展示;提出",
-      "ipa": "/prɪˈzent/"
+      "ipa": "/prɪˈzent/",
+      "def_en": "To offer something for others to consider."
     },
     "preview": {
       "def": "预览",
-      "ipa": "/ˈprivju/"
+      "ipa": "/ˈprivju/",
+      "def_en": "A view of a result before committing to it."
     },
     "previews": {
       "lemma": "preview"
     },
     "price": {
       "def": "估价;定价",
-      "ipa": "/praɪs/"
+      "ipa": "/praɪs/",
+      "def_en": "To estimate or assign a cost."
     },
     "prices": {
       "lemma": "price"
     },
     "probabilistic": {
       "def": "概率性的",
-      "ipa": "/ˌprɑbəbəˈlɪstɪk/"
+      "ipa": "/ˌprɑbəbəˈlɪstɪk/",
+      "def_en": "Based on probabilities rather than guaranteed outcomes."
     },
     "produce": {
       "def": "产生;输出",
-      "ipa": "/prəˈdus/"
+      "ipa": "/prəˈdus/",
+      "def_en": "To create a result."
     },
     "produced": {
       "lemma": "produce"
     },
     "product": {
       "def": "产品",
-      "ipa": "/ˈprɑdʌkt/"
+      "ipa": "/ˈprɑdʌkt/",
+      "def_en": "Something made for sale or use."
     },
     "production": {
       "def": "生产环境",
-      "ipa": "/prəˈdʌkʃən/"
+      "ipa": "/prəˈdʌkʃən/",
+      "def_en": "The environment used by real customers."
     },
     "products": {
       "lemma": "product"
     },
     "project": {
       "def": "项目",
-      "ipa": "/ˈprɑdʒekt/"
+      "ipa": "/ˈprɑdʒekt/",
+      "def_en": "A planned piece of work with a specific goal."
     },
     "projects": {
       "lemma": "project"
     },
     "promise": {
       "def": "承诺",
-      "ipa": "/ˈprɑmɪs/"
+      "ipa": "/ˈprɑmɪs/",
+      "def_en": "A commitment to do something."
     },
     "promised": {
       "lemma": "promise"
@@ -1886,575 +2205,691 @@
     },
     "prompt": {
       "def": "提示词",
-      "ipa": "/prɑmpt/"
+      "ipa": "/prɑmpt/",
+      "def_en": "To cause an action or reaction."
     },
     "prompts": {
       "lemma": "prompt"
     },
     "propose": {
       "def": "提议",
-      "ipa": "/prəˈpoʊz/"
+      "ipa": "/prəˈpoʊz/",
+      "def_en": "To suggest a plan for consideration."
     },
     "quarter": {
       "def": "季度",
-      "ipa": "/ˈkwɔrtər/"
+      "ipa": "/ˈkwɔrtər/",
+      "def_en": "A period of three months."
     },
     "question": {
       "def": "问题",
-      "ipa": "/ˈkwestʃən/"
+      "ipa": "/ˈkwestʃən/",
+      "def_en": "A doubt about whether something is right or reliable."
     },
     "quietly": {
       "def": "悄悄地",
-      "ipa": "/ˈkwaɪətli/"
+      "ipa": "/ˈkwaɪətli/",
+      "def_en": "Without attracting attention."
     },
     "rarely": {
       "def": "很少",
-      "ipa": "/ˈrɛrli/"
+      "ipa": "/ˈrɛrli/",
+      "def_en": "Not very often."
     },
     "rate": {
       "def": "比率",
-      "ipa": "/reɪt/"
+      "ipa": "/reɪt/",
+      "def_en": "How often something happens relative to a total."
     },
     "read": {
       "def": "读取;阅读",
-      "ipa": "/rɛd/"
+      "ipa": "/rɛd/",
+      "def_en": "To retrieve or understand written information."
     },
     "read-only": {
       "def": "只读",
-      "ipa": "/ˌrid ˈoʊnli/"
+      "ipa": "/ˌrid ˈoʊnli/",
+      "def_en": "Allowing information to be viewed but not changed."
     },
     "reading": {
       "lemma": "read"
     },
     "real": {
       "def": "真实的",
-      "ipa": "/ril/"
+      "ipa": "/ril/",
+      "def_en": "Actually existing rather than simulated."
     },
     "refuses": {
       "def": "拒绝",
-      "ipa": "/rɪˈfjuzɪz/"
+      "ipa": "/rɪˈfjuzɪz/",
+      "def_en": "Will not agree to do something."
     },
     "regress": {
       "def": "退化",
-      "ipa": "/rɪˈɡrɛs/"
+      "ipa": "/rɪˈɡrɛs/",
+      "def_en": "To become worse than an earlier version."
     },
     "reliable": {
       "def": "可靠的",
-      "ipa": "/rɪˈlaɪəbəl/"
+      "ipa": "/rɪˈlaɪəbəl/",
+      "def_en": "Working correctly and consistently enough to be trusted."
     },
     "remember": {
       "def": "记住",
-      "ipa": "/rɪˈmɛmbər/"
+      "ipa": "/rɪˈmɛmbər/",
+      "def_en": "To retain or recall information."
     },
     "request": {
       "def": "请求",
-      "ipa": "/rɪˈkwest/"
+      "ipa": "/rɪˈkwest/",
+      "def_en": "A call asking a system to perform an operation."
     },
     "require": {
       "def": "要求",
-      "ipa": "/ˌrikˈwaɪər/"
+      "ipa": "/ˌrikˈwaɪər/",
+      "def_en": "To need or demand something."
     },
     "requires": {
       "lemma": "require"
     },
     "respect": {
       "def": "尊重",
-      "ipa": "/rɪˈspɛkt/"
+      "ipa": "/rɪˈspɛkt/",
+      "def_en": "To take a person's limits or needs seriously."
     },
     "respects": {
       "lemma": "respect"
     },
     "result": {
       "def": "结果",
-      "ipa": "/rɪˈzəlt/"
+      "ipa": "/rɪˈzəlt/",
+      "def_en": "What an action or process produces."
     },
     "return": {
       "def": "返回",
-      "ipa": "/rɪˈtərn/"
+      "ipa": "/rɪˈtərn/",
+      "def_en": "To send a result back to the caller."
     },
     "returns": {
       "lemma": "return"
     },
     "reversible": {
       "def": "可逆的",
-      "ipa": "/rɪˈvɝsəbəl/"
+      "ipa": "/rɪˈvɝsəbəl/",
+      "def_en": "Able to be undone safely."
     },
     "review": {
       "def": "复盘;评审",
-      "ipa": "/rɪˈvju/"
+      "ipa": "/rɪˈvju/",
+      "def_en": "To examine work or events carefully."
     },
     "reviewed": {
       "lemma": "review"
     },
     "rewrite": {
       "def": "重写",
-      "ipa": "/ˌriˈraɪt/"
+      "ipa": "/ˌriˈraɪt/",
+      "def_en": "To write something again in a changed form."
     },
     "rewritten": {
       "lemma": "rewrite"
     },
     "root": {
       "def": "根本",
-      "ipa": "/rut/"
+      "ipa": "/rut/",
+      "def_en": "The underlying or original cause."
     },
     "route": {
       "def": "路由",
-      "ipa": "/rut/"
+      "ipa": "/rut/",
+      "def_en": "To direct a request to a particular destination."
     },
     "run": {
       "def": "运行",
-      "ipa": "/rən/"
+      "ipa": "/rən/",
+      "def_en": "To execute a program or process."
     },
     "say": {
       "def": "说明;说",
-      "ipa": "/seɪ/"
+      "ipa": "/seɪ/",
+      "def_en": "To express something in words."
     },
     "saying": {
       "lemma": "say"
     },
     "scope": {
       "def": "限定范围",
-      "ipa": "/skoʊp/"
+      "ipa": "/skoʊp/",
+      "def_en": "To limit the extent of an action or responsibility."
     },
     "scoped": {
       "lemma": "scope"
     },
     "score": {
       "def": "分数",
-      "ipa": "/skɔr/"
+      "ipa": "/skɔr/",
+      "def_en": "A numerical measure of performance."
     },
     "scores": {
       "lemma": "score"
     },
     "seatbelt": {
       "def": "安全带",
-      "ipa": "/ˈsitbelt/"
+      "ipa": "/ˈsitbelt/",
+      "def_en": "A protective restraint; here a metaphor for safeguards."
     },
     "seatbelts": {
       "lemma": "seatbelt"
     },
     "second": {
       "def": "秒",
-      "ipa": "/ˈsɛkənd/"
+      "ipa": "/ˈsɛkənd/",
+      "def_en": "Following the first in order."
     },
     "seconds": {
       "lemma": "second"
     },
     "see": {
       "def": "看见",
-      "ipa": "/si/"
+      "ipa": "/si/",
+      "def_en": "To observe, understand, or experience something."
     },
     "send": {
       "def": "发送",
-      "ipa": "/sɛnd/"
+      "ipa": "/sɛnd/",
+      "def_en": "To transmit information to another place."
     },
     "session": {
       "def": "会话",
-      "ipa": "/ˈseʃən/"
+      "ipa": "/ˈseʃən/",
+      "def_en": "A continuous period of interaction with a system."
     },
     "shape": {
       "def": "塑造",
-      "ipa": "/ʃeɪp/"
+      "ipa": "/ʃeɪp/",
+      "def_en": "To influence how something develops."
     },
     "ship": {
       "def": "发布",
-      "ipa": "/ʃɪp/"
+      "ipa": "/ʃɪp/",
+      "def_en": "To release a product for people to use."
     },
     "show": {
       "def": "显示",
-      "ipa": "/ʃoʊ/"
+      "ipa": "/ʃoʊ/",
+      "def_en": "To make information visible."
     },
     "shows": {
       "lemma": "show"
     },
     "shrink": {
       "def": "收缩;缩小",
-      "ipa": "/ʃrɪŋk/"
+      "ipa": "/ʃrɪŋk/",
+      "def_en": "To make something smaller."
     },
     "side": {
       "def": "侧",
-      "ipa": "/saɪd/"
+      "ipa": "/saɪd/",
+      "def_en": "One of two areas separated by a boundary."
     },
     "sign": {
       "def": "信号",
-      "ipa": "/saɪn/"
+      "ipa": "/saɪn/",
+      "def_en": "An indication that something is happening."
     },
     "signal": {
       "def": "信号",
-      "ipa": "/ˈsɪɡnəl/"
+      "ipa": "/ˈsɪɡnəl/",
+      "def_en": "Information that indicates a condition or event."
     },
     "signals": {
       "lemma": "signal"
     },
     "silent": {
       "def": "静默的",
-      "ipa": "/ˈsaɪlənt/"
+      "ipa": "/ˈsaɪlənt/",
+      "def_en": "Not giving an obvious notification."
     },
     "silently": {
       "def": "静默地",
-      "ipa": "/ˈsaɪləntli/"
+      "ipa": "/ˈsaɪləntli/",
+      "def_en": "Without an obvious warning or notification."
     },
     "single": {
       "def": "单次的",
-      "ipa": "/ˈsɪŋgəl/"
+      "ipa": "/ˈsɪŋgəl/",
+      "def_en": "One only."
     },
     "six": {
       "def": "六个",
-      "ipa": "/sɪks/"
+      "ipa": "/sɪks/",
+      "def_en": "The number 6."
     },
     "small": {
       "def": "小的;克制的",
-      "ipa": "/smɔl/"
+      "ipa": "/smɔl/",
+      "def_en": "Limited in size or scope."
     },
     "smaller": {
       "lemma": "small"
     },
     "software": {
       "def": "软件",
-      "ipa": "/ˈsɔftwer/"
+      "ipa": "/ˈsɔftwer/",
+      "def_en": "Programs that run on a computer."
     },
     "something": {
       "def": "某件事",
-      "ipa": "/ˈsəmθɪŋ/"
+      "ipa": "/ˈsəmθɪŋ/",
+      "def_en": "An unspecified thing or action."
     },
     "sound": {
       "def": "听起来",
-      "ipa": "/saʊnd/"
+      "ipa": "/saʊnd/",
+      "def_en": "To give a particular impression when described."
     },
     "sounds": {
       "lemma": "sound"
     },
     "speed": {
       "def": "速度",
-      "ipa": "/spid/"
+      "ipa": "/spid/",
+      "def_en": "How quickly something happens."
     },
     "spend": {
       "def": "消耗;花费",
-      "ipa": "/spɛnd/"
+      "ipa": "/spɛnd/",
+      "def_en": "To use time, money, or effort."
     },
     "spends": {
       "lemma": "spend"
     },
     "stable": {
       "def": "稳定的",
-      "ipa": "/ˈsteɪbəl/"
+      "ipa": "/ˈsteɪbəl/",
+      "def_en": "Not changing unexpectedly."
     },
     "stakeholder": {
       "def": "利益相关方",
-      "ipa": "/ˈsteɪkˌhoʊldər/"
+      "ipa": "/ˈsteɪkˌhoʊldər/",
+      "def_en": "Someone affected by or interested in a project."
     },
     "stand": {
       "def": "处于;站立",
-      "ipa": "/stænd/"
+      "ipa": "/stænd/",
+      "def_en": "To be in a particular position or state."
     },
     "standing": {
       "lemma": "stand"
     },
     "start": {
       "def": "开始;起步",
-      "ipa": "/stɑrt/"
+      "ipa": "/stɑrt/",
+      "def_en": "To begin an activity or process."
     },
     "starts": {
       "lemma": "start"
     },
     "statistic": {
       "def": "统计量",
-      "ipa": "/stəˈtɪstɪk/"
+      "ipa": "/stəˈtɪstɪk/",
+      "def_en": "A numerical fact drawn from data."
     },
     "statistical": {
       "def": "统计上的",
-      "ipa": "/stəˈtɪstɪkəl/"
+      "ipa": "/stəˈtɪstɪkəl/",
+      "def_en": "Related to the analysis of numerical data."
     },
     "statistics": {
       "lemma": "statistic"
     },
     "still": {
       "def": "仍然",
-      "ipa": "/stɪl/"
+      "ipa": "/stɪl/",
+      "def_en": "Continuing up to now, or despite what was just said."
     },
     "stop": {
       "def": "停止",
-      "ipa": "/stɑp/"
+      "ipa": "/stɑp/",
+      "def_en": "To prevent an action from continuing."
     },
     "stranger": {
       "def": "陌生人",
-      "ipa": "/ˈstreɪnʤər/"
+      "ipa": "/ˈstreɪnʤər/",
+      "def_en": "A person who is not yet known or trusted."
     },
     "streaming": {
       "def": "流式输出",
-      "ipa": "/ˈstrimɪŋ/"
+      "ipa": "/ˈstrimɪŋ/",
+      "def_en": "Delivering output continuously as it is produced."
     },
     "study": {
       "def": "学习",
-      "ipa": "/ˈstədi/"
+      "ipa": "/ˈstədi/",
+      "def_en": "To learn about a subject through attention and practice."
     },
     "suggest": {
       "def": "暗示;意味着",
-      "ipa": "/səˈʤɛst/"
+      "ipa": "/səˈʤɛst/",
+      "def_en": "To propose an idea or indicate a possibility."
     },
     "suggests": {
       "lemma": "suggest"
     },
     "summary": {
       "def": "摘要",
-      "ipa": "/ˈsʌməri/"
+      "ipa": "/ˈsʌməri/",
+      "def_en": "A short account of the main points."
     },
     "survive": {
       "def": "存活",
-      "ipa": "/sərˈvaɪv/"
+      "ipa": "/sərˈvaɪv/",
+      "def_en": "To continue functioning despite difficult conditions."
     },
     "survives": {
       "lemma": "survive"
     },
     "swap": {
       "def": "替换",
-      "ipa": "/swɑp/"
+      "ipa": "/swɑp/",
+      "def_en": "To replace one thing with another."
     },
     "swapped": {
       "lemma": "swap"
     },
     "synthetic": {
       "def": "合成的",
-      "ipa": "/sɪnˈθɛtɪk/"
+      "ipa": "/sɪnˈθɛtɪk/",
+      "def_en": "Artificially created rather than taken from real use."
     },
     "system": {
       "def": "系统",
-      "ipa": "/ˈsɪstəm/"
+      "ipa": "/ˈsɪstəm/",
+      "def_en": "Connected components working together."
     },
     "systems": {
       "lemma": "system"
     },
     "take": {
       "def": "花费;需要",
-      "ipa": "/teɪk/"
+      "ipa": "/teɪk/",
+      "def_en": "To carry out an action or accept something."
     },
     "takes": {
       "lemma": "take"
     },
     "talk": {
       "def": "谈论",
-      "ipa": "/tɔk/"
+      "ipa": "/tɔk/",
+      "def_en": "To discuss something."
     },
     "team": {
       "def": "团队",
-      "ipa": "/tim/"
+      "ipa": "/tim/",
+      "def_en": "A group of people working together."
     },
     "teams": {
       "lemma": "team"
     },
     "ten": {
       "def": "十个",
-      "ipa": "/tɛn/"
+      "ipa": "/tɛn/",
+      "def_en": "The number 10."
     },
     "therefore": {
       "def": "因此",
-      "ipa": "/ˈðerfɔr/"
+      "ipa": "/ˈðerfɔr/",
+      "def_en": "For that reason."
     },
     "thin": {
       "def": "薄的",
-      "ipa": "/θɪn/"
+      "ipa": "/θɪn/",
+      "def_en": "Having little thickness or substance."
     },
     "thousand": {
       "def": "一千",
-      "ipa": "/ˈθaʊzənd/"
+      "ipa": "/ˈθaʊzənd/",
+      "def_en": "The number 1,000."
     },
     "three": {
       "def": "三个",
-      "ipa": "/θri/"
+      "ipa": "/θri/",
+      "def_en": "The number 3."
     },
     "time": {
       "def": "时间;次数",
-      "ipa": "/taɪm/"
+      "ipa": "/taɪm/",
+      "def_en": "A period in which events happen, or an occasion."
     },
     "times": {
       "lemma": "time"
     },
     "tool": {
       "def": "工具",
-      "ipa": "/tul/"
+      "ipa": "/tul/",
+      "def_en": "A device or program used to perform a task."
     },
     "trade-offs": {
       "def": "权衡",
-      "ipa": "/ˈtreɪd ɔfs/"
+      "ipa": "/ˈtreɪd ɔfs/",
+      "def_en": "Choices that balance benefits against costs."
     },
     "traditional": {
       "def": "传统的",
-      "ipa": "/trəˈdɪʃənəl/"
+      "ipa": "/trəˈdɪʃənəl/",
+      "def_en": "Following an established way of doing things."
     },
     "train": {
       "def": "训练",
-      "ipa": "/treɪn/"
+      "ipa": "/treɪn/",
+      "def_en": "To teach a model or person through examples and practice."
     },
     "trains": {
       "lemma": "train"
     },
     "treat": {
       "def": "对待",
-      "ipa": "/trit/"
+      "ipa": "/trit/",
+      "def_en": "To handle or regard something in a particular way."
     },
     "trick": {
       "def": "技巧",
-      "ipa": "/trɪk/"
+      "ipa": "/trɪk/",
+      "def_en": "A clever technique for achieving a result."
     },
     "tripwire": {
       "def": "触发绊线",
-      "ipa": "/ˈtrɪpˌwaɪər/"
+      "ipa": "/ˈtrɪpˌwaɪər/",
+      "def_en": "A condition that triggers an alert or safeguard."
     },
     "trust": {
       "def": "信任",
-      "ipa": "/trəst/"
+      "ipa": "/trəst/",
+      "def_en": "Confidence that someone will act reliably or honestly."
     },
     "trusted": {
       "lemma": "trust"
     },
     "tuesday": {
       "def": "周二",
-      "ipa": "/ˈtuzdeɪ/"
+      "ipa": "/ˈtuzdeɪ/",
+      "def_en": "The day after Monday."
     },
     "turn": {
       "def": "变成;转向",
-      "ipa": "/tərn/"
+      "ipa": "/tərn/",
+      "def_en": "To change direction, attitude, or condition."
     },
     "turns": {
       "lemma": "turn"
     },
     "twelve": {
       "def": "十二",
-      "ipa": "/twɛlv/"
+      "ipa": "/twɛlv/",
+      "def_en": "The number 12."
     },
     "twice": {
       "def": "两次",
-      "ipa": "/twaɪs/"
+      "ipa": "/twaɪs/",
+      "def_en": "On two occasions, or two times as much."
     },
     "two": {
       "def": "两个",
-      "ipa": "/tu/"
+      "ipa": "/tu/",
+      "def_en": "The number 2."
     },
     "uncertainty": {
       "def": "不确定性",
-      "ipa": "/ʌnˈsɜrtənti/"
+      "ipa": "/ʌnˈsɜrtənti/",
+      "def_en": "A lack of complete knowledge about an outcome."
     },
     "undo": {
       "def": "撤销",
-      "ipa": "/ənˈdu/"
+      "ipa": "/ənˈdu/",
+      "def_en": "To reverse a previous action."
     },
     "unexpected": {
       "def": "意外的",
-      "ipa": "/ˌʌnɪkˈspektɪd/"
+      "ipa": "/ˌʌnɪkˈspektɪd/",
+      "def_en": "Not anticipated in advance."
     },
     "unreliable": {
       "def": "不可靠的",
-      "ipa": "/ˌʌnrɪˈlaɪəbəl/"
+      "ipa": "/ˌʌnrɪˈlaɪəbəl/",
+      "def_en": "Not consistently dependable."
     },
     "upgrade": {
       "def": "升级",
-      "ipa": "/ˈʌpɡreɪd/"
+      "ipa": "/ˈʌpɡreɪd/",
+      "def_en": "To replace something with an improved version."
     },
     "usage": {
       "def": "使用情况",
-      "ipa": "/ˈjusɪdʒ/"
+      "ipa": "/ˈjusɪdʒ/",
+      "def_en": "The amount or manner in which something is used."
     },
     "useful": {
       "def": "有用的",
-      "ipa": "/ˈjusfəl/"
+      "ipa": "/ˈjusfəl/",
+      "def_en": "Helping someone achieve a practical purpose."
     },
     "user": {
       "def": "用户",
-      "ipa": "/ˈjuzər/"
+      "ipa": "/ˈjuzər/",
+      "def_en": "A person who uses a product or system."
     },
     "users": {
       "lemma": "user"
     },
     "usually": {
       "def": "通常",
-      "ipa": "/ˈjuʒuəli/"
+      "ipa": "/ˈjuʒuəli/",
+      "def_en": "In most cases."
     },
     "vague": {
       "def": "模糊的",
-      "ipa": "/veɪɡ/"
+      "ipa": "/veɪɡ/",
+      "def_en": "Not clear or specific."
     },
     "vendor": {
       "def": "供应商",
-      "ipa": "/ˈvɛndər/"
+      "ipa": "/ˈvɛndər/",
+      "def_en": "A company that supplies a product or service."
     },
     "version": {
       "def": "版本",
-      "ipa": "/ˈvɜrʒən/"
+      "ipa": "/ˈvɜrʒən/",
+      "def_en": "A particular form or release of something."
     },
     "vibes": {
       "def": "直觉感觉",
-      "ipa": "/vaɪbz/"
+      "ipa": "/vaɪbz/",
+      "def_en": "Informal impressions not supported by precise evidence."
     },
     "visible": {
       "def": "可见的",
-      "ipa": "/ˈvɪzəbəl/"
+      "ipa": "/ˈvɪzəbəl/",
+      "def_en": "Able to be seen or inspected."
     },
     "walk": {
       "def": "收回;走回",
-      "ipa": "/wɔk/"
+      "ipa": "/wɔk/",
+      "def_en": "In 'walk back': to withdraw or soften an earlier claim."
     },
     "walking": {
       "lemma": "walk"
     },
     "want": {
       "def": "想要",
-      "ipa": "/wɔnt/"
+      "ipa": "/wɔnt/",
+      "def_en": "To wish for something or intend to do it."
     },
     "wants": {
       "lemma": "want"
     },
     "watch": {
       "def": "观察",
-      "ipa": "/wɔʧ/"
+      "ipa": "/wɔʧ/",
+      "def_en": "To observe events as they develop."
     },
     "weakness": {
       "def": "弱点",
-      "ipa": "/ˈwiknəs/"
+      "ipa": "/ˈwiknəs/",
+      "def_en": "A limitation or vulnerable part."
     },
     "week": {
       "def": "周",
-      "ipa": "/wik/"
+      "ipa": "/wik/",
+      "def_en": "A period of seven days."
     },
     "wherever": {
       "def": "无论哪里",
-      "ipa": "/werˈevər/"
+      "ipa": "/werˈevər/",
+      "def_en": "In any place where something happens."
     },
     "wide": {
       "def": "宽的",
-      "ipa": "/waɪd/"
+      "ipa": "/waɪd/",
+      "def_en": "Covering a large range."
     },
     "widest": {
       "lemma": "wide"
     },
     "withdraw": {
       "def": "撤回;扣减",
-      "ipa": "/wɪθˈdrɔ/"
+      "ipa": "/wɪθˈdrɔ/",
+      "def_en": "To remove an amount from an account."
     },
     "withdraws": {
       "lemma": "withdraw"
     },
     "work": {
       "def": "工作;运作",
-      "ipa": "/wərk/"
+      "ipa": "/wərk/",
+      "def_en": "To perform tasks or operate effectively."
     },
     "workflows": {
       "def": "工作流",
-      "ipa": "/ˈwɝkˌfloʊz/"
+      "ipa": "/ˈwɝkˌfloʊz/",
+      "def_en": "Sequences of steps used to complete tasks."
     },
     "worse": {
       "lemma": "bad"
     },
     "wrap": {
       "def": "包裹",
-      "ipa": "/ræp/"
+      "ipa": "/ræp/",
+      "def_en": "To place a layer or interface around something."
     },
     "wrong": {
       "def": "错误的",
-      "ipa": "/rɔŋ/"
+      "ipa": "/rɔŋ/",
+      "def_en": "Incorrect or unsuitable."
     },
     "yet": {
       "def": "尚未",
-      "ipa": "/jɛt/"
+      "ipa": "/jɛt/",
+      "def_en": "Up to the present time; often used in a negative statement."
     }
   }
 }

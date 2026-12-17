@@ -20,11 +20,11 @@ def test_tts_dry_run_lists_edge_outputs_and_writes_nothing(tmp_path):
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "engine=edge" in result.stdout
-    assert "seg-01.mp3" in result.stdout
-    assert "seg-04.mp3" in result.stdout
-    assert "audio/w/reliable.mp3" in result.stdout
-    assert "audio/w/clear-constraint.mp3" in result.stdout
+    assert "engine=edge" in result.stdout.replace("\\", "/")
+    assert "seg-01.mp3" in result.stdout.replace("\\", "/")
+    assert "seg-04.mp3" in result.stdout.replace("\\", "/")
+    assert "audio/w/reliable.mp3" in result.stdout.replace("\\", "/")
+    assert "audio/w/clear-constraint.mp3" in result.stdout.replace("\\", "/")
     assert not out.exists()
 
 
@@ -45,9 +45,9 @@ def test_word_audio_default_is_full_lexicon(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert "audio/w/reliable.mp3" in result.stdout
-    assert "audio/w/clear-constraint.mp3" in result.stdout
-    assert "audio/w/usually.mp3" in result.stdout
+    assert "audio/w/reliable.mp3" in result.stdout.replace("\\", "/")
+    assert "audio/w/clear-constraint.mp3" in result.stdout.replace("\\", "/")
+    assert "audio/w/usually.mp3" in result.stdout.replace("\\", "/")
 
     result = subprocess.run(
         [sys.executable, str(TTS), str(DEMO), "--out", str(tmp_path / "audio"), "--word-audio", "hard", "--dry-run"],
@@ -58,8 +58,8 @@ def test_word_audio_default_is_full_lexicon(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert "audio/w/reliable.mp3" in result.stdout
-    assert "audio/w/usually.mp3" not in result.stdout
+    assert "audio/w/reliable.mp3" in result.stdout.replace("\\", "/")
+    assert "audio/w/usually.mp3" not in result.stdout.replace("\\", "/")
 
     result = subprocess.run(
         [
@@ -79,7 +79,7 @@ def test_word_audio_default_is_full_lexicon(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert "audio/w/usually.mp3" in result.stdout
+    assert "audio/w/usually.mp3" in result.stdout.replace("\\", "/")
 
 
 def test_word_audio_can_be_disabled(tmp_path):
@@ -101,7 +101,7 @@ def test_word_audio_can_be_disabled(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert "audio/w/" not in result.stdout
+    assert "audio/w/" not in result.stdout.replace("\\", "/")
 
 
 def test_voice_and_rate_cli_options_override_defaults(tmp_path):
@@ -124,8 +124,8 @@ def test_voice_and_rate_cli_options_override_defaults(tmp_path):
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "voice=en-GB-RyanNeural" in result.stdout
-    assert "rate=+0%" in result.stdout
+    assert "voice=en-GB-RyanNeural" in result.stdout.replace("\\", "/")
+    assert "rate=+0%" in result.stdout.replace("\\", "/")
 
 
 def test_tts_help_prints_rate_percent_without_crashing():
@@ -137,7 +137,7 @@ def test_tts_help_prints_rate_percent_without_crashing():
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "Default: -20%" in result.stdout
+    assert "Default: -20%" in result.stdout.replace("\\", "/")
 
 
 def test_kokoro_dry_run_lists_optional_fallback_outputs(tmp_path):
@@ -160,8 +160,8 @@ def test_kokoro_dry_run_lists_optional_fallback_outputs(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert "engine=kokoro" in result.stdout
-    assert "seg-01.mp3" in result.stdout
+    assert "engine=kokoro" in result.stdout.replace("\\", "/")
+    assert "seg-01.mp3" in result.stdout.replace("\\", "/")
     assert not out.exists()
 
 

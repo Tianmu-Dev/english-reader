@@ -5,38 +5,30 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const KEYS = {
-    counts: "ir_counts",
-    out: "ir_out",
-    transfer: "ir_transfer",
-    week: "ir_week",
     last: "ir_last",
-    basket: "ir_basket",
     seen: "ir_seen_terms",
     plays: "ir_plays",
     rate: "ir_rate",
-    zh: "ir_zh",
+    zh: "ir_zh", // legacy preference
+    translation: "ir_translation",
     fs: "ir_fs",
     voice: "ir_voice"
   };
 
-  const TYPE_CN = { term: "术语", word: "生词", idiom: "搭配", chunk: "词块" };
+  const TYPE_CN = { term: "Term", word: "Word", idiom: "Idiom", chunk: "Phrase" };
 
   const state = {
+    translation: readJSON(KEYS.translation, null) || (localStorage.getItem(KEYS.zh) === "0" ? "none" : "zh"),
     cur: -1,
     audio: null,
     rate: parseFloat(localStorage.getItem(KEYS.rate) || "1"),
-    counts: readJSON(KEYS.counts, {}),
-    basket: readJSON(KEYS.basket, []),
     seen: readJSON(KEYS.seen, {}),
     plays: readJSON(KEYS.plays, {}),
-    recordings: {},
-    recording: null,
-    dictI: null,
     blind: false,
     blindPlayed: new Set(),
     durations: {},
     toastTimer: null,
-    // A-B 复读: phase 0=off, 1=A set, 2=looping
+    // A-B loop: phase 0=off, 1=A set, 2=looping
     ab: { phase: 0, a: 0, b: 0 }
   };
 
@@ -82,62 +74,53 @@
     const safeUrl = meta.url && /^https?:\/\//i.test(meta.url) ? meta.url : "";
     const sourceLine = [
       esc(meta.source),
-      safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener">原文 ↗</a>` : ""
+      safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ""
     ].filter(Boolean).join(" · ");
     root().innerHTML = `
       <header class="topbar">
         <div class="topbar-inner">
-          <div class="brand"><span class="brand-dot"></span>Immersion Reader<span class="brand-cn">· 英语精读</span></div>
+          <div class="brand"><span class="brand-dot"></span>Immersion Reader<span class="brand-cn">· Deep reading</span></div>
           <div class="toolbar">
-            <span id="recProgress" class="tool-progress hidden" title="每段跟读录音 3 次达标"></span>
-            <button id="revealBtn" class="tool primary hidden">揭文本</button>
-            <button id="zhBtn" class="tool" title="显示 / 隐藏中文大意">中文</button>
-            <button id="fsDown" class="tool" title="缩小英文字号">A−</button>
-            <button id="fsUp" class="tool" title="放大英文字号">A+</button>
-            <button id="resetBtn" class="tool danger" title="清空本课学习记录（保留语速等偏好）">重置</button>
+            <button id="revealBtn" class="tool primary hidden">Reveal text</button>
+            <select id="zhBtn" class="tool" aria-label="Translation" title="Translation"><option value="none">No translation</option><option value="zh">Chinese</option><option value="ja">Japanese</option></select>
+            <button id="fsDown" class="tool" title="Decrease text size">A−</button>
+            <button id="fsUp" class="tool" title="Increase text size">A+</button>
+            <button id="resetBtn" class="tool danger" title="Clear lesson progress (keep preferences)">Reset</button>
           </div>
         </div>
       </header>
       <section class="hero">
-        <p class="kicker">${meta.kind === "video" ? "视频精读" : "文章精读"} · Immersion Reader</p>
+        <p class="kicker">${meta.kind === "video" ? "Video lesson" : "Reading lesson"} · Immersion Reader</p>
         <h1>${esc(meta.title)}</h1>
-        ${meta.title_zh ? `<p class="title-zh">${esc(meta.title_zh)}</p>` : ""}
+        <p class="title-zh"></p>
         <p class="source">${sourceLine}</p>
-        ${audioStatus.missing.length ? `<p class="audio-note">🔈 ${audioStatus.missing.length} 段音频缺失，将使用浏览器朗读兜底</p>` : ""}
+        ${audioStatus.missing.length ? `<p class="audio-note">🔈 ${audioStatus.missing.length} audio files missing; using browser speech</p>` : ""}
       </section>
       ${renderStudyCard()}
       <section id="blindGrid" class="blind-grid hidden"></section>
       <section id="segments" class="segments">${data.segments.map(renderSegment).join("")}</section>
-      <section class="learning-block" id="chunksBlock">${renderChunks()}</section>
-      <section class="learning-block" id="patternsBlock">${renderPatterns()}</section>
-      <section class="learning-block output-block" id="outputBlock">${renderOutput()}</section>
-      <section class="learning-block basket-block hidden" id="basketBlock"></section>
       <section class="learning-block heat-block hidden" id="heatBlock"></section>
-      <section class="learning-block week-block" id="weekBlock">${renderWeek()}</section>
       <footer class="player">
         <div class="player-inner">
-          <button id="playBtn" class="p-main" title="播放 / 暂停" aria-label="播放或暂停">▶</button>
-          <button id="prevBtn" class="p-step" title="上一段" aria-label="上一段">⏮</button>
-          <button id="nextBtn" class="p-step" title="下一段" aria-label="下一段">⏭</button>
-          <button id="abBtn" class="p-step p-ab" title="A-B 复读：播放中点一下设 A 点，再点设 B 点开始循环，第三下取消" aria-label="A-B 复读">A·B</button>
-          <div id="nowPlaying" class="p-now" title="点击展开段落跳转">
-            <span id="pNow1">未选择段落</span>
-            <span id="pNow2">点段落里的 ▶，或直接按左侧播放键</span>
+          <button id="playBtn" class="p-main" title="Play / pause" aria-label="Play or pause">▶</button>
+          <button id="prevBtn" class="p-step" title="Previous segment" aria-label="Previous segment">⏮</button>
+          <button id="nextBtn" class="p-step" title="Next segment" aria-label="Next segment">⏭</button>
+          <button id="abBtn" class="p-step p-ab" title="Set A, then B to loop; click again to cancel" aria-label="A-B loop">A·B</button>
+          <div id="nowPlaying" class="p-now" title="Jump to a segment">
+            <span id="pNow1">No segment selected</span>
+            <span id="pNow2">Select a segment or press Play</span>
           </div>
-          <div class="p-rate" role="group" aria-label="语速">
+          <div class="p-rate" role="group" aria-label="Speed">
             <button class="rate" data-rate="0.8">0.8×</button>
             <button class="rate" data-rate="1">1.0×</button>
             <button class="rate" data-rate="1.2">1.2×</button>
             <button class="rate" data-rate="1.5">1.5×</button>
           </div>
-          <button id="basketChip" class="basket-chip hidden" title="问题筐 · 点击查看">0</button>
         </div>
       </footer>
     `;
     applyInitialPrefs();
     bindBaseEvents();
-    updateBasketChip();
-    renderBasket();
     renderHeat();
     observeFadeIns();
     startHalo();
@@ -145,25 +128,14 @@
 
   function renderStudyCard() {
     const card = data.meta.study_card;
-    const suggestion = suggest();
-    return `
-      <section class="study-card">
-        <div class="study-top">
-          <span class="study-kicker">学习卡</span>
-          <div class="study-line">
-            <span class="pill">${card.word_count} 词</span>
-            <span class="pill">约 ${card.estimated_days} 天</span>
-            <span class="pill">难度 ${esc(card.difficulty)}</span>
-            <span class="pill main">${esc(card.main_practice)}</span>
-          </div>
-        </div>
-        <ul class="study-values">${card.value_points.map(v => `<li>${esc(v)}</li>`).join("")}</ul>
-        <div class="study-foot">
-          <div class="study-suggest">${esc(suggestion.main)}${suggestion.sub ? `<span>${esc(suggestion.sub)}</span>` : ""}</div>
-          <div class="study-actions">${studyActions().join("")}</div>
-        </div>
-      </section>
-    `;
+    return `<section class="study-card">
+      <div class="study-line">
+        <span>${card.word_count} words</span><span>·</span>
+        <span>${data.segments.length} segments</span><span>·</span>
+        <span>${esc(card.difficulty)}</span>
+      </div>
+      <div class="study-actions">${studyActions().join("")}</div>
+    </section>`;
   }
 
   function studyActions() {
@@ -171,11 +143,11 @@
     const fresh = last && Date.now() - last.ts < 48 * 60 * 60 * 1000;
     if (fresh) {
       return [
-        `<button class="primary" data-jump="${esc(last.id)}">继续 §${segmentNumber(last.id)}</button>`,
-        `<button class="secondary" id="startBlind">盲听全文</button>`
+        `<button class="primary" data-jump="${esc(last.id)}">Continue §${segmentNumber(last.id)}</button>`,
+        `<button class="secondary" id="startBlind">Listen without text</button>`
       ];
     }
-    return [`<button class="primary" id="startBlind">开始盲听</button>`];
+    return [`<button class="primary" id="startBlind">Start listening</button>`];
   }
 
   function segmentNumber(id) {
@@ -183,41 +155,8 @@
     return idx >= 0 ? idx + 1 : 1;
   }
 
-  function suggest() {
-    const last = readJSON(KEYS.last, null);
-    let main = "先盲听全文";
-    if (!Object.keys(state.counts).length && !last) {
-      main = "先盲听全文";
-    } else if (last && Date.now() - last.ts < 48 * 60 * 60 * 1000) {
-      main = `继续 §${segmentNumber(last.id)}`;
-    } else if (last) {
-      const days = Math.max(2, Math.floor((Date.now() - last.ts) / (24 * 60 * 60 * 1000)));
-      main = `隔了 ${days} 天, 建议从 §1 盲听复习`;
-    }
-    let sub = "";
-    if (state.basket.length >= 3) {
-      sub = ` · 攒了 ${state.basket.length} 条, 学完复制复盘`;
-    } else {
-      const hot = hotSegment();
-      if (hot) sub = ` · 回访 §${hot}`;
-    }
-    return { main, sub };
-  }
-
-  function hotSegment() {
-    const vals = data.segments.map((_, i) => Number(state.plays[i]) || 0);
-    if (!vals.some(Boolean)) return null;
-    const max = Math.max(...vals);
-    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-    if (max >= 3 && max >= 2 * avg) {
-      const key = vals.findIndex(count => count === max);
-      return Number(key) + 1;
-    }
-    return null;
-  }
-
   function renderSegment(seg, i) {
-    // seg-head icon cap: 5 — keep the action row scannable; everything else lives in popovers / train-slot
+    // Two always-visible segment actions: normal and slow playback.
     return `
       <article class="seg" data-i="${i}" id="${esc(seg.id)}">
         <div class="seg-head">
@@ -225,17 +164,13 @@
           ${seg.spk ? `<span class="seg-spk">${esc(seg.spk)}</span>` : ""}
           <span class="seg-flex"></span>
           <div class="seg-actions">
-            <button class="icbtn primary-play" title="播放本段" aria-label="播放 §${i + 1}" data-play="${i}">▶</button>
-            <button class="icbtn" title="0.8× 慢速播放本段" aria-label="慢速播放 §${i + 1}" data-read="${i}">🔊</button>
-            <button class="icbtn" title="没看懂？复制给 agent 拆解" aria-label="拆解 §${i + 1}" data-confuse="${i}">🤔</button>
-            <button class="icbtn" title="录自己跟读，原音对照" aria-label="录音 §${i + 1}" data-record="${i}">🎙</button>
-            <button class="icbtn" title="听写这一段" aria-label="听写 §${i + 1}" data-dict="${i}">✍</button>
+            <button class="icbtn primary-play" title="Play segment" aria-label="Play §${i + 1}" data-play="${i}">▶</button>
+            <button class="icbtn" title="Play segment at 0.8×" aria-label="Play slowly §${i + 1}" data-read="${i}">🔊</button>
           </div>
         </div>
         <div class="seg-body">
           <p class="en">${renderHard(seg.en, seg.hard)}</p>
-          <p class="zh">${esc(seg.zh)}</p>
-          <div class="train-slot"></div>
+          <p class="zh">${esc(translated(seg, "zh", "ja"))}</p>
         </div>
       </article>
     `;
@@ -261,104 +196,10 @@
       // replacer function: keeps "$&"-style sequences in defs from being expanded by String.replace
       out = out.replace(
         token,
-        () => `<mark class="hl ${esc(type)}${seen}" data-term="${esc(item.w)}" data-def="${esc(item.def || "")}" data-type="${esc(type)}" tabindex="0" role="button">${esc(shown)}</mark>`
+        () => `<mark class="hl ${esc(type)}${seen}" data-term="${esc(item.w)}" data-def="${esc(definition(item, item.w))}" data-type="${esc(type)}" tabindex="0" role="button">${esc(shown)}</mark>`
       );
     });
     return out;
-  }
-
-  function renderChunks() {
-    return `
-      <h2>词块 · 拿来就用</h2>
-      <p class="block-sub">点词块 = 记一次见面 + 弹出释义可复制问 agent · 例句偏程序员工作场景</p>
-      <div class="chunks">${data.chunks.map(chunk => {
-        const seen = state.seen[chunk.t.toLowerCase()] ? " seen" : "";
-        return `<button class="chunk${seen}" data-chunk="${esc(chunk.t)}"><b>${esc(chunk.t)}</b><span class="c-cn">${esc(chunk.cn)}</span><em class="c-eg">${esc(chunk.eg)}</em></button>`;
-      }).join("")}</div>
-    `;
-  }
-
-  function renderPatterns() {
-    return `
-      <h2>句型骨架</h2>
-      <p class="block-sub">本课值得偷走的表达框架 — 替换变量就能用在自己的话里</p>
-      <div class="patterns">${data.patterns.map(p => `<div class="pattern"><b>${esc(p.t)}</b><span>${esc(p.cn)}</span></div>`).join("")}</div>
-    `;
-  }
-
-  function renderOutput() {
-    const transfer = (data.transfer_tasks || [])[0];
-    return `
-      <h2>输出 · 学完写两笔</h2>
-      <p class="block-sub">内容自动保存在本机 — 写完复制批改 prompt 去问你的 agent</p>
-      <div class="output-card">
-        <h3>① 复述本课</h3>
-        <p class="task-hint">用自己的英文写 3-5 句总结，别回看原文。</p>
-        <textarea id="retellInput" placeholder="Write a 3-5 sentence English summary."></textarea>
-        <span class="save-flash" id="retellSaved"></span>
-        <button class="primary-btn" id="copyRetell">📋 复制批改 prompt</button>
-      </div>
-      ${transfer ? `<div class="output-card">
-        <h3>② 迁移任务 · ${esc(transfer.genre)}</h3>
-        <p class="task-text">${esc(transfer.task)}</p>
-        ${transfer.hint_chunks && transfer.hint_chunks.length ? `<p class="task-hint">提示词块：${transfer.hint_chunks.map(esc).join(" / ")}</p>` : ""}
-        <textarea id="transferInput" placeholder="Write your workplace output in English."></textarea>
-        <span class="save-flash" id="transferSaved"></span>
-        <button class="primary-btn" id="copyTransfer">📋 复制批改 prompt</button>
-      </div>` : ""}
-    `;
-  }
-
-  function renderWeek() {
-    const week = readJSON(KEYS.week, []);
-    const names = ["一", "二", "三", "四", "五", "六", "日"];
-    return `
-      <h2>本周打卡</h2>
-      <p class="block-sub">学完一天点亮一格 — 节奏比强度重要</p>
-      <div class="week">${names.map((name, i) => `
-        <button class="day${week.includes(i) ? " on" : ""}" data-day="${i}"><span class="dn">周${name}</span><span class="dl">已学</span></button>
-      `).join("")}</div>
-    `;
-  }
-
-  /* ---------- clipboard ---------- */
-
-  function copyText(text, button) {
-    const finish = () => {
-      if (!button) return;
-      if (button.classList.contains("icbtn")) {
-        const oldLabel = button.getAttribute("aria-label") || "";
-        button.classList.add("copied");
-        button.setAttribute("aria-label", "已复制");
-        setTimeout(() => {
-          button.classList.remove("copied");
-          if (oldLabel) button.setAttribute("aria-label", oldLabel);
-          else button.removeAttribute("aria-label");
-        }, 1200);
-        return;
-      }
-      const old = button.textContent;
-      button.textContent = "✓ 已复制";
-      setTimeout(() => { button.textContent = old; }, 1200);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(finish).catch(finish);
-    }
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.left = "-9999px";
-    document.body.appendChild(area);
-    area.select();
-    try {
-      document.execCommand("copy");
-    } catch {
-      // Browser clipboard access can be unavailable under file://; the basket state still records the question.
-    }
-    area.remove();
-    finish();
-    return Promise.resolve();
   }
 
   /* ---------- audio ---------- */
@@ -440,8 +281,8 @@
     const seg = data.segments[i];
     const n1 = $("#pNow1");
     const n2 = $("#pNow2");
-    if (n1) n1.textContent = `第 ${String(i + 1).padStart(2, "0")} 段 · 共 ${data.segments.length} 段${seg.spk ? ` · ${seg.spk}` : ""}`;
-    if (n2) n2.textContent = state.blind ? "盲听中 · 文本已隐藏" : seg.en.slice(0, 46) + (seg.en.length > 46 ? "…" : "");
+    if (n1) n1.textContent = `Segment ${String(i + 1).padStart(2, "0")} of ${data.segments.length}${seg.spk ? ` · ${seg.spk}` : ""}`;
+    if (n2) n2.textContent = state.blind ? "Listening · text hidden" : seg.en.slice(0, 46) + (seg.en.length > 46 ? "…" : "");
   }
 
   function stopAudio() {
@@ -519,7 +360,7 @@
     const entries = wordTimings[data.segments[i].id];
     if (!entries || !entries.length) return;
     const en = document.querySelector(`.seg[data-i="${i}"] .en`);
-    if (!en || en.querySelector(".dict-input")) return; // 听写态不高亮
+    if (!en) return;
     const ranges = [];
     const times = [];
     entries.forEach(([t0, t1, c0, c1]) => {
@@ -589,7 +430,7 @@
 
   function handleWordSeekClick(event) {
     if (state.blind) return;
-    if (event.detail > 1) return; // 双击是划词查询, 不抢
+    if (event.detail > 1) return; // 双击是Selection查询, 不抢
     const en = event.target.closest?.(".seg .en");
     if (!en) return;
     if (event.target.closest("mark.hl, button, textarea, a")) return;
@@ -602,7 +443,7 @@
     const hit = entries.find(entry => off >= entry[2] && off < entry[3]);
     if (!hit) return;
     clearTimeout(seekTimer);
-    // 延迟一拍: 若随后形成选区(划词/双击), 放弃跳播
+    // 延迟一拍: 若随后形成选区(Selection/双击), 放弃跳播
     seekTimer = setTimeout(() => {
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed) return;
@@ -611,7 +452,7 @@
     }, 260);
   }
 
-  /* ---------- A-B 复读 ---------- */
+  /* ---------- A-B loop ---------- */
 
   function resetAB() {
     state.ab = { phase: 0, a: 0, b: 0 };
@@ -621,7 +462,7 @@
   function updateABBtn() {
     const btn = $("#abBtn");
     if (!btn) return;
-    const labels = ["A·B", "A ✓ →B", "A-B 循环中"];
+    const labels = ["A·B", "A ✓ →B", "A-B looping"];
     btn.textContent = labels[state.ab.phase];
     btn.classList.toggle("on", state.ab.phase > 0);
   }
@@ -630,24 +471,24 @@
     const audio = state.audio;
     if (state.ab.phase === 2) {
       resetAB();
-      toast("已退出 A-B 复读");
+      toast("A-B loop stopped");
       return;
     }
     if (!audio || !audio.src || audio.paused) {
-      toast("先播放一段 mp3，再点 A·B 设循环点");
+      toast("Play an MP3 segment, then set A and B");
       return;
     }
     if (state.ab.phase === 0) {
       state.ab = { phase: 1, a: audio.currentTime, b: 0 };
-      toast("A 点已设，到结束位置再点一下设 B 点");
+      toast("A set; click again at the end to set B");
     } else {
       if (audio.currentTime <= state.ab.a + 0.3) {
-        toast("B 点要在 A 点之后，再听一会儿再点");
+        toast("B must come after A; keep listening");
         return;
       }
       state.ab = { phase: 2, a: state.ab.a, b: audio.currentTime };
       audio.currentTime = state.ab.a;
-      toast("A-B 循环开始，再点一下取消");
+      toast("A-B loop started; click again to cancel");
     }
     updateABBtn();
   }
@@ -715,92 +556,12 @@
     speakText(data.segments[i].tts || data.segments[i].en, state.rate, onend);
   }
 
-  /* ---------- agent prompts (copy-out surface) ---------- */
-
-  function askWordPrompt(word, context) {
-    return [
-      "请用中文解释这个英文表达。",
-      `表达: ${word}`,
-      `上下文: ${context}`,
-      "请给出: 1) 中文释义 2) 在本句里的意思 3) 一个程序员工作场景例句。"
-    ].join("\n");
-  }
-
-  function askPassagePrompt(text) {
-    return [
-      "请帮我精读这段英文:",
-      `"${text}"`,
-      "",
-      "请给我: 1) 通顺的中文翻译 2) 其中的难词/术语/固定搭配(各附中文释义) 3) 拆解 1-2 个长难句的结构。",
-      "(我在做英语精读, 目标是彻底读懂并能复述这段。)"
-    ].join("\n");
-  }
-
-  function lessonHeader() {
-    return `本课:《${data.meta.title}》(${data.meta.source})`;
-  }
-
-  function askSegPrompt(i) {
-    const seg = data.segments[i];
-    const prev = i > 0 ? data.segments[i - 1].en.split(".").slice(-1)[0].trim() : "";
-    return [
-      lessonHeader(),
-      "请用中文拆解这段英文, 不要全文直译。",
-      prev ? `前段衔接: ${prev}` : "",
-      `原文: ${seg.en}`,
-      `我已有的大意: ${seg.zh}`,
-      "请输出: 1) 句子主干 2) 逻辑转折 3) 背景知识 4) 难点表达 5) 这段的理解提示。"
-    ].filter(Boolean).join("\n");
-  }
-
-  function basketPrompt() {
-    const words = state.basket.filter(item => item.type === "word");
-    const segs = state.basket.filter(item => item.type === "seg");
-    const lines = [
-      lessonHeader(),
-      `今天这课我攒了 ${state.basket.length} 个问题。请先找共性, 再逐项讲解, 最后给明天复习建议。`,
-      "",
-      "词/短语:",
-      ...words.map(item => `- ${item.w}: ${item.ctx || ""}`),
-      "",
-      "段落:",
-      ...segs.map(item => {
-        const seg = data.segments.find(s => s.id === item.id);
-        return `- ${item.id}: ${seg ? seg.en : ""}`;
-      })
-    ];
-    const retell = localStorage.getItem(KEYS.out);
-    if (retell) lines.push("", `我的复述: ${retell}`);
-    return lines.join("\n");
-  }
-
-  function retellPrompt() {
-    return [
-      "请批改我的英文复述。",
-      `原文标题: ${data.meta.title}`,
-      `我的复述: ${localStorage.getItem(KEYS.out) || ""}`,
-      "请检查: 1) 是否漏掉要点 2) 英文是否自然 3) 给出更地道版本。"
-    ].join("\n");
-  }
-
-  function transferPrompt() {
-    const task = (data.transfer_tasks || [])[0];
-    return [
-      lessonHeader(),
-      "请批改我的英文职场迁移输出。",
-      `任务: ${task ? task.task : ""}`,
-      `提示词块: ${task ? task.hint_chunks.join(", ") : ""}`,
-      `我的输出: ${localStorage.getItem(KEYS.transfer) || ""}`,
-      "请检查: 1) 词块是否用对 2) 语域是否匹配体裁 3) 句式是否自然。"
-    ].join("\n");
-  }
-
   /* ---------- term popover ---------- */
 
   function markSeenTerm(term) {
     state.seen[term.toLowerCase()] = Date.now();
     writeJSON(KEYS.seen, state.seen);
-    $$(`[data-term="${CSS.escape(term)}"], [data-chunk="${CSS.escape(term)}"]`).forEach(el => el.classList.add("seen"));
+    $$(`[data-term="${CSS.escape(term)}"]`).forEach(el => el.classList.add("seen"));
   }
 
   function closePopovers() {
@@ -815,7 +576,7 @@
     const entry = raw.def ? raw : (raw.lemma ? lex[raw.lemma] : null);
     if (!entry || !entry.def) return null;
     return {
-      def: entry.def,
+      def: definition(entry, term),
       type: "word",
       ipa: entry.ipa || "",
       lemma: raw.lemma || ""
@@ -852,10 +613,8 @@
     const lower = term.toLowerCase();
     for (const seg of data.segments) {
       const hit = (seg.hard || []).find(item => item.w.toLowerCase() === lower);
-      if (hit) return mergeLexiconInfo(term, { def: hit.def || "", type: hit.type || "word" });
+      if (hit) return mergeLexiconInfo(term, { def: definition(hit, term), type: hit.type || "word" });
     }
-    const chunk = (data.chunks || []).find(item => item.t.toLowerCase() === lower);
-    if (chunk) return mergeLexiconInfo(term, { def: chunk.cn, eg: chunk.eg || "", type: "chunk" });
     const lexHit = lookupLexicon(term);
     if (lexHit) return lexHit;
     return { def: "", type: "word" };
@@ -878,7 +637,7 @@
   function popCardHTML(word, info, context) {
     const occ = termOccurrences(word);
     const occLine = occ.length
-      ? `本课 ${occ.length} 次 · ${occ.slice(0, 4).map(n => `<button class="pop-seglink" data-jump-seg="${n - 1}">§${n}</button>`).join(" ")}`
+      ? `${occ.length} occurrences · ${occ.slice(0, 4).map(n => `<button class="pop-seglink" data-jump-seg="${n - 1}">§${n}</button>`).join(" ")}`
       : "";
     const metaBits = [
       info.lemma ? `${esc(word.toLowerCase())} → ${esc(info.lemma)}` : "",
@@ -887,15 +646,13 @@
     return `
       <div class="pop-head">
         <span class="pop-word">${esc(word)}</span>
-        <span class="pop-type ${esc(info.type)}">${esc(info.badge || TYPE_CN[info.type] || "词条")}</span>
-        <button class="pop-speak" data-speak="${esc(word)}" title="朗读">🔊</button>
+        <span class="pop-type ${esc(info.type)}">${esc(info.badge || TYPE_CN[info.type] || "Entry")}</span>
+        <button class="pop-speak" data-speak="${esc(word)}" title="Read aloud">🔊</button>
       </div>
       ${info.ipa ? `<div class="pop-ipa">${esc(info.ipa)}</div>` : ""}
-      ${info.def ? `<div class="pop-def">${esc(info.def)}</div>` : ""}
-      ${info.eg ? `<div class="pop-eg">例：${esc(info.eg)}</div>` : ""}
+      <div class="pop-def" lang="${state.translation === "none" ? "en" : state.translation}">${esc(info.def || "Definition unavailable for this lesson")}</div>
+      ${info.eg ? `<div class="pop-eg">Example: ${esc(info.eg)}</div>` : ""}
       ${metaBits.length ? `<div class="pop-meta">${metaBits.join('<span class="pop-dot">·</span>')}</div>` : ""}
-      <button class="pop-ask ${info.def ? "ghost-ask" : ""}" data-copy-word="${esc(word)}" data-copy-context="${esc(context)}">${info.def ? "仍不懂？复制 → 问你的 agent" : "📋 复制 → 问你的 agent"}</button>
-      ${info.def ? "" : `<div class="pop-sub">复制「表达 + 原句 + 学习目标」，粘给本地 agent 即可</div>`}
     `;
   }
 
@@ -910,129 +667,37 @@
     positionPopover(popover, anchor);
   }
 
-  /* ---------- selection popover (划词复制, S4 冗余通道) ---------- */
-
-  const SELECTION_WORD_CAP = 120;
-  const SELECTION_CHAR_CAP = 1200;
-  // passage text lives here instead of a data attribute: selections run long
-  let selectionPassage = "";
+  /* ---------- selection popover (Selection复制, S4 冗余通道) ---------- */
 
   function selectionInfo() {
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     const text = String(sel).trim();
-    if (text.length < 2) return null;
-    if (/[一-龥]/.test(text)) return null;
+    if (!/^[\p{L}]+(?:[’'\-][\p{L}]+)*$/u.test(text)) return null;
     const range = sel.getRangeAt(0);
-    const host = (range.startContainer.nodeType === 1
-      ? range.startContainer
-      : range.startContainer.parentElement)?.closest?.(".seg, .pattern");
-    if (!host) return null;
-    const segEl = host.classList.contains("seg") ? host : null;
-    const patternEl = segEl ? null : host;
-    const words = text.split(/\s+/).filter(Boolean);
-    return { text, words: words.length, chars: text.length, range, segEl, patternEl };
-  }
-
-  function selectionSentence(info) {
-    if (info.patternEl) {
-      const sentence = info.patternEl.querySelector("b");
-      return (sentence ? sentence.textContent : info.patternEl.textContent).trim().slice(0, 280);
-    }
-    const en = data.segments[Number(info.segEl.dataset.i)]?.en || "";
-    const probe = info.text.slice(0, 60);
-    const hit = en.split(/(?<=[.!?])\s+/).find(s => s.includes(probe));
-    return hit || en.slice(0, 280);
+    const start = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    const end = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+    const en = start?.closest?.(".en");
+    if (!en || en !== end?.closest?.(".en")) return null;
+    return { text, range };
   }
 
   function showSelectionPopover(info) {
     closePopovers();
-    const isPhrase = info.words <= 5 && info.chars <= 40;
+    const hit = lookupTerm(info.text, null);
+    if (hit.def) markSeenTerm(info.text);
     const popover = document.createElement("div");
     popover.className = "term-popover";
-    if (isPhrase) {
-      const context = selectionSentence(info);
-      const hit = info.words === 1 ? lookupTerm(info.text, null) : { def: "", type: "word" };
-      if (hit.def) markSeenTerm(info.text);
-      // miss 态徽标保持现状"划词"（CC 二审 RISK-6：不让 TYPE_CN 把它改名成"生词"）
-      popover.innerHTML = popCardHTML(info.text, hit.def ? hit : { def: "", type: "word", badge: "划词" }, context);
-    } else {
-      selectionPassage = info.text;
-      popover.innerHTML = `
-        <div class="pop-head">
-          <span class="pop-word pop-count">已选 ${info.words} 词 · ${info.chars} 字符</span>
-          <span class="pop-type chunk">选段</span>
-        </div>
-        <button class="pop-ask" data-copy-passage="1">📋 复制整段 → 让 agent 精读</button>
-        <div class="pop-sub">翻译 + 难词释义 + 长难句拆解，粘给本地 agent 即可</div>
-      `;
-    }
+    popover.innerHTML = popCardHTML(info.text, hit);
     document.body.appendChild(popover);
     positionPopover(popover, info.range);
   }
 
   function handleSelectionEnd(event) {
-    if (event.target.closest?.(".term-popover, textarea, input, .player")) return;
+    if (event.target.closest?.(".term-popover, input, select, .player")) return;
     const info = selectionInfo();
-    if (!info) return;
-    if (info.words > SELECTION_WORD_CAP || info.chars > SELECTION_CHAR_CAP) {
-      toast(`最多支持 ${SELECTION_WORD_CAP} 词，试着选短一点`);
-      return;
-    }
-    showSelectionPopover(info);
-  }
-
-  /* ---------- basket ---------- */
-
-  function addBasket(item) {
-    state.basket.push({ ...item, ts: Date.now() });
-    writeJSON(KEYS.basket, state.basket);
-    updateBasketChip();
-    renderBasket();
-  }
-
-  function updateBasketChip() {
-    const chip = $("#basketChip");
-    if (!chip) return;
-    if (!state.basket.length) {
-      chip.classList.add("hidden");
-      chip.textContent = "0";
-      return;
-    }
-    chip.classList.remove("hidden");
-    chip.textContent = `🧺 ${state.basket.length}`;
-  }
-
-  function basketSegLabel(id) {
-    const seg = data.segments.find(item => item.id === id);
-    if (!seg) return id;
-    const snippet = seg.en.length > 56 ? `${seg.en.slice(0, 56)}…` : seg.en;
-    return `§${segmentNumber(id)} · ${snippet}`;
-  }
-
-  function renderBasket() {
-    const block = $("#basketBlock");
-    if (!block) return;
-    if (!state.basket.length) {
-      block.innerHTML = "";
-      block.classList.add("hidden");
-      return;
-    }
-    block.classList.remove("hidden");
-    const words = state.basket.filter(item => item.type === "word");
-    const segs = state.basket.filter(item => item.type === "seg");
-    block.innerHTML = `
-      <h2>问题筐</h2>
-      <p class="block-sub">${state.basket.length} 个问题 · ${words.length} 词 + ${segs.length} 段 — 学习时不打断，学完一次性问 agent</p>
-      <ul class="basket-list">${state.basket.map((item, idx) => `
-        <li>
-          <span class="b-type ${esc(item.type)}">${item.type === "word" ? "词" : "段"}</span>
-          <span class="b-text">${esc(item.w || basketSegLabel(item.id))}</span>
-          <button class="b-del" data-remove-basket="${idx}" title="移除" aria-label="移除">×</button>
-        </li>
-      `).join("")}</ul>
-      <button class="primary-btn" id="copyBasket">📋 复制今日问题汇总 → 问 agent</button>
-    `;
+    if (info) showSelectionPopover(info);
+    else closePopovers();
   }
 
   /* ---------- heat strip ---------- */
@@ -1049,195 +714,12 @@
     }
     block.classList.remove("hidden");
     block.innerHTML = `
-      <h2>回访热力</h2>
-      <p class="block-sub">颜色越深 = 重播越多 · 点一格直达该段复习</p>
+      <h2>Replay history</h2>
+      <p class="block-sub">Darker cells mean more replays · click to review</p>
       <div class="heat-strip">${vals.map((count, i) => `
-        <button class="heat-cell" style="background:rgba(59,91,219,${(0.14 + 0.78 * (count / max)).toFixed(2)})" title="§${i + 1} · 播放 ${count} 次" data-jump="${esc(data.segments[i].id)}" aria-label="§${i + 1} 播放 ${count} 次"></button>
+        <button class="heat-cell" style="background:rgba(59,91,219,${(0.14 + 0.78 * (count / max)).toFixed(2)})" title="§${i + 1} · ${count} plays" data-jump="${esc(data.segments[i].id)}" aria-label="§${i + 1} ${count} plays"></button>
       `).join("")}</div>
     `;
-  }
-
-  /* ---------- recording (B1: memory-only, never persisted or uploaded) ---------- */
-
-  async function startRecording(i) {
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      toast("当前浏览器不支持录音");
-      return;
-    }
-    if (state.dictI !== null) exitDictation(state.dictI);
-    stopRecording();
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch {
-      toast("麦克风不可用 — 请检查浏览器权限（file:// 下需用 HTTP 打开）");
-      return;
-    }
-    const chunks = [];
-    const recorder = new MediaRecorder(stream);
-    recorder.ondataavailable = event => {
-      if (event.data && event.data.size) chunks.push(event.data);
-    };
-    recorder.onstop = () => {
-      const old = state.recordings[i];
-      if (old?.url) URL.revokeObjectURL(old.url);
-      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-      const url = URL.createObjectURL(blob);
-      state.recordings[i] = { url, blob };
-      stream.getTracks().forEach(track => track.stop());
-      state.recording = null;
-      state.counts[i] = (Number(state.counts[i]) || 0) + 1;
-      writeJSON(KEYS.counts, state.counts);
-      writeLast(i);
-      renderRecordingControls(i);
-      updateRecProgress();
-    };
-    recorder.start();
-    const seg = document.querySelector(`.seg[data-i="${i}"]`);
-    const slot = $(".train-slot", seg);
-    slot.innerHTML = `
-      <div class="recording-bar">
-        <span class="rec-dot"></span>
-        <span class="rec-label">录音中 — 跟着原音读这一段</span>
-        <button class="pill-btn" data-stop-record="${i}">停止录音</button>
-      </div>
-    `;
-    state.recording = recorder;
-  }
-
-  function stopRecording() {
-    if (state.recording && state.recording.state !== "inactive") {
-      state.recording.stop();
-    }
-  }
-
-  function renderRecordingControls(i) {
-    const seg = document.querySelector(`.seg[data-i="${i}"]`);
-    const slot = $(".train-slot", seg);
-    const count = Number(state.counts[i]) || 0;
-    slot.innerHTML = `
-      <div class="recording-bar">
-        <span class="rec-label">第 ${count} 次跟读 ${count >= 3 ? "· 本段达标 ✓" : "· 3 次达标"}</span>
-        <button class="pill-btn" data-play="${i}">▶ 原音</button>
-        <button class="pill-btn" data-play-mine="${i}">🎙 我的</button>
-        <button class="pill-btn" data-play-ab="${i}">🔁 交替对照</button>
-        <button class="pill-btn ghost" data-record="${i}">再录一次</button>
-      </div>
-    `;
-  }
-
-  function playMine(i) {
-    const rec = state.recordings[i];
-    if (!rec) return;
-    stopAudio();
-    state.audio = new Audio(rec.url);
-    state.audio.play();
-  }
-
-  function playAB(i) {
-    playSeg(i, true);
-    if (state.audio) state.audio.onended = () => playMine(i);
-  }
-
-  function updateRecProgress() {
-    const el = $("#recProgress");
-    if (!el) return;
-    const done = data.segments.filter((_, i) => (Number(state.counts[i]) || 0) >= 3).length;
-    const any = Object.keys(state.counts).length > 0;
-    const hit = done === data.segments.length && done > 0;
-    el.classList.toggle("hidden", !any);
-    el.textContent = hit
-      ? `🎙 ${done}/${data.segments.length} 段达标 · 可以写复述了`
-      : `🎙 ${done}/${data.segments.length} 段达标`;
-    el.classList.toggle("hit", hit);
-  }
-
-  /* ---------- dictation (B3) ---------- */
-
-  function enterDictation(i) {
-    if (state.blind) return;
-    if (state.dictI !== null && state.dictI !== i) exitDictation(state.dictI);
-    state.dictI = i;
-    if (karaoke.segI === i) stopKaraoke();
-    const seg = document.querySelector(`.seg[data-i="${i}"]`);
-    const en = $(".en", seg);
-    if (!en.dataset.original) en.dataset.original = en.innerHTML;
-    en.innerHTML = `<textarea class="dict-input" placeholder="Type what you hear for this whole segment."></textarea>`;
-    const slot = $(".train-slot", seg);
-    slot.innerHTML = `
-      <div class="dict-actions">
-        <button class="pill-btn" data-check-dict="${i}">检查</button>
-        <button class="pill-btn ghost" data-reveal-dict="${i}">揭原文</button>
-        <span class="dict-hint">提示：先点本段 ▶ 听几遍再写 · Enter 检查 · Shift+Enter 换行 · Esc 退出</span>
-      </div>
-    `;
-    const input = $(".dict-input", seg);
-    input?.addEventListener("keydown", e => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        checkDictation(i);
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        exitDictation(i);
-      }
-    });
-    input?.focus();
-  }
-
-  function exitDictation(i) {
-    const seg = document.querySelector(`.seg[data-i="${i}"]`);
-    const en = $(".en", seg);
-    if (en?.dataset.original) {
-      en.innerHTML = en.dataset.original;
-      delete en.dataset.original;
-    }
-    const slot = $(".train-slot", seg);
-    if (slot) slot.innerHTML = "";
-    if (state.dictI === i) state.dictI = null;
-  }
-
-  function checkDictation(i) {
-    const segData = data.segments[i];
-    const seg = document.querySelector(`.seg[data-i="${i}"]`);
-    const input = $(".dict-input", seg)?.value || "";
-    $(".train-slot", seg).innerHTML = `
-      <p class="dict-note">按原文拼写为准；数字和缩写差异不计入学习判断。</p>
-      <div class="dict-diff">${diffWords(input, segData.en)}</div>
-      <div class="dict-actions">
-        <button class="pill-btn" data-dict="${i}">再听写一次</button>
-        <button class="pill-btn ghost" data-reveal-dict="${i}">揭原文</button>
-      </div>
-    `;
-  }
-
-  function diffWords(input, expected) {
-    const a = input.trim().split(/\s+/).filter(Boolean);
-    const b = expected.trim().split(/\s+/).filter(Boolean);
-    const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-    for (let i = a.length - 1; i >= 0; i--) {
-      for (let j = b.length - 1; j >= 0; j--) {
-        dp[i][j] = normalize(a[i]) === normalize(b[j]) ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
-      }
-    }
-    let i = 0, j = 0, out = [];
-    while (i < a.length || j < b.length) {
-      if (i < a.length && j < b.length && normalize(a[i]) === normalize(b[j])) {
-        out.push(`<span>${esc(b[j])}</span>`);
-        i++;
-        j++;
-      } else if (j < b.length && (i === a.length || dp[i][j + 1] >= (dp[i + 1]?.[j] || 0))) {
-        out.push(`<span class="diff-add">${esc(b[j])}</span>`);
-        j++;
-      } else if (i < a.length) {
-        out.push(`<span class="diff-del">${esc(a[i])}</span>`);
-        i++;
-      }
-    }
-    return out.join(" ");
-  }
-
-  function normalize(word) {
-    return word.toLowerCase().replace(/[.,!?;:"'()]/g, "");
   }
 
   /* ---------- blind listening ---------- */
@@ -1264,7 +746,6 @@
   }
 
   function enterBlind() {
-    if (state.dictI !== null) exitDictation(state.dictI);
     closePopovers();
     state.blind = true;
     loadDurations();
@@ -1282,6 +763,7 @@
     $("#zhBtn").classList.remove("hidden");
     $("#blindGrid").classList.add("hidden");
     stopAudio();
+    if (state.cur >= 0) setNow(state.cur);
   }
 
   function renderBlindGrid() {
@@ -1291,8 +773,8 @@
     const done = state.blindPlayed.size;
     grid.innerHTML = `
       <div class="blind-head">
-        <span class="blind-title">盲听模式</span>
-        <span class="blind-sub">不看文本听全篇，听完一段自动播下一段 · 已听 ${done}/${data.segments.length}</span>
+        <span class="blind-title">Listening mode</span>
+        <span class="blind-sub">Listen without text · auto-advance · ${done}/${data.segments.length} completed</span>
       </div>
       <div class="blind-chips">${data.segments.map((seg, i) => {
         const cls = [
@@ -1311,14 +793,13 @@
   function renderBlindComplete() {
     const grid = $("#blindGrid");
     if (!grid || $("#blindDoneReveal")) return;
-    grid.insertAdjacentHTML("beforeend", `<button class="primary-btn reveal-all" id="blindDoneReveal">🎉 全部听完 — 揭晓全文</button>`);
+    grid.insertAdjacentHTML("beforeend", `<button class="primary-btn reveal-all" id="blindDoneReveal">Listening complete — reveal text</button>`);
   }
 
   /* ---------- reset / navigation ---------- */
 
   function resetLesson() {
-    // ir_ui (旧图标发现性标记) 一并清掉, 兼容老页面残留
-    [KEYS.counts, KEYS.out, KEYS.transfer, KEYS.week, KEYS.last, KEYS.basket, KEYS.seen, KEYS.plays, "ir_ui"].forEach(key => localStorage.removeItem(key));
+    [KEYS.last, KEYS.seen, KEYS.plays].forEach(key => localStorage.removeItem(key));
     location.reload();
   }
 
@@ -1338,7 +819,7 @@
     const pop = document.createElement("div");
     pop.className = "term-popover segnav-popover";
     pop.innerHTML = `
-      <div class="pop-head"><span class="pop-word">跳转段落</span></div>
+      <div class="pop-head"><span class="pop-word">Jump to segment</span></div>
       <div class="segnav-chips">${data.segments.map((seg, i) => `<button class="blind-chip${i === state.cur ? " current" : ""}" data-nav-seg="${i}">§${i + 1}</button>`).join("")}</div>
     `;
     document.body.appendChild(pop);
@@ -1409,25 +890,42 @@
 
   /* ---------- prefs & events ---------- */
 
+  function translated(item, zhKey, jaKey) {
+    if (state.translation === "none") return "";
+    return item[state.translation === "ja" ? jaKey : zhKey] || "Translation unavailable for this lesson";
+  }
+
+  function definition(item, term = "") {
+    const key = { none: "def_en", zh: "def", ja: "def_ja" }[state.translation];
+    const raw = (data.lexicon || {})[term.toLowerCase()];
+    const entry = raw?.lemma ? data.lexicon[raw.lemma] : raw;
+    return item[key] || entry?.[key] || "Definition unavailable for this lesson";
+  }
+
+  function applyTranslation() {
+    if (!["none", "zh", "ja"].includes(state.translation)) state.translation = "zh";
+    $("#zhBtn").value = state.translation;
+    document.body.classList.toggle("hide-zh", state.translation === "none");
+    const title = $(".title-zh");
+    title.textContent = translated(data.meta, "title_zh", "title_ja");
+    title.lang = state.translation;
+    $$(".seg").forEach((el, i) => {
+      const seg = data.segments[i];
+      $(".zh", el).textContent = translated(seg, "zh", "ja");
+      $(".zh", el).lang = state.translation;
+      $$("[data-term]", el).forEach(mark => {
+        const hard = seg.hard.find(item => item.w === mark.dataset.term);
+        mark.dataset.def = definition(hard || {}, mark.dataset.term);
+      });
+    });
+    closePopovers();
+  }
+
   function applyInitialPrefs() {
-    const zhBtn = $("#zhBtn");
-    if (localStorage.getItem(KEYS.zh) === "0") {
-      document.body.classList.add("hide-zh");
-    } else if (zhBtn) {
-      zhBtn.classList.add("on");
-    }
+    applyTranslation();
     const fs = localStorage.getItem(KEYS.fs);
     if (fs) document.documentElement.style.setProperty("--fs", `${fs}px`);
     $$(".rate").forEach(btn => btn.classList.toggle("on", parseFloat(btn.dataset.rate) === state.rate));
-    updateRecProgress();
-  }
-
-  function flashSaved(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = "已自动保存 ✓";
-    clearTimeout(el._t);
-    el._t = setTimeout(() => { el.textContent = ""; }, 1200);
   }
 
   function markContext(mark) {
@@ -1446,7 +944,7 @@
       // a live selection means the mouseup handler just opened the selection
       // popover; closing here would kill it before the user can click it
       const hasSelection = !!String(window.getSelection() || "").trim();
-      if (!mark && !hasSelection && !raw.closest(".term-popover") && !(target && target.dataset.chunk)) closePopovers();
+      if (!mark && !hasSelection && !raw.closest(".term-popover")) closePopovers();
       if (mark) {
         showTermPopover(mark, mark.dataset.term, markContext(mark));
         return;
@@ -1483,75 +981,11 @@
         playSegSlow(i);
         writeLast(i);
       }
-      if (target.dataset.confuse) {
-        const i = Number(target.dataset.confuse);
-        addBasket({ type: "seg", id: data.segments[i].id });
-        copyText(askSegPrompt(i), target).then(() => toast("已复制拆解 prompt · 已加入问题筐"));
-      }
-      if (target.dataset.term) {
-        const term = target.dataset.term;
-        const context = target.closest(".seg")?.innerText.slice(0, 280) || "";
-        showTermPopover(target, term, context);
-      }
-      if (target.dataset.chunk) {
-        const term = target.dataset.chunk;
-        const chunk = (data.chunks || []).find(item => item.t === term);
-        showTermPopover(target, term, chunk ? chunk.eg : target.innerText);
-      }
-      if (target.dataset.copyWord) {
-        const term = target.dataset.copyWord;
-        const context = target.dataset.copyContext || "";
-        addBasket({ type: "word", w: term, ctx: context });
-        copyText(askWordPrompt(term, context), target).then(() => toast("已复制，去粘给你的 agent · 已加入问题筐"));
-      }
-      if (target.dataset.copyPassage) {
-        copyText(askPassagePrompt(selectionPassage), target).then(() => toast("已复制整段精读 prompt，去粘给你的 agent"));
-      }
       if (target.dataset.jump) jumpToSegment(target.dataset.jump);
       if (target.dataset.blindPlay) playSeg(Number(target.dataset.blindPlay), true);
-      if (target.dataset.record) startRecording(Number(target.dataset.record));
-      if (target.dataset.stopRecord) stopRecording();
-      if (target.dataset.playMine) playMine(Number(target.dataset.playMine));
-      if (target.dataset.playAb) playAB(Number(target.dataset.playAb));
-      if (target.dataset.dict) enterDictation(Number(target.dataset.dict));
-      if (target.dataset.checkDict) checkDictation(Number(target.dataset.checkDict));
-      if (target.dataset.revealDict) exitDictation(Number(target.dataset.revealDict));
-      if (target.dataset.removeBasket) {
-        state.basket.splice(Number(target.dataset.removeBasket), 1);
-        writeJSON(KEYS.basket, state.basket);
-        updateBasketChip();
-        renderBasket();
-      }
-      if (target.classList.contains("day")) {
-        const day = Number(target.dataset.day);
-        const week = readJSON(KEYS.week, []);
-        const next = week.includes(day) ? week.filter(d => d !== day) : [...week, day];
-        writeJSON(KEYS.week, next);
-        target.classList.toggle("on", next.includes(day));
-      }
       if (target.id === "startBlind") enterBlind();
       if (target.id === "revealBtn" || target.id === "blindDoneReveal") exitBlind();
       if (target.id === "resetBtn") resetLesson();
-      if (target.id === "basketChip") $("#basketBlock")?.scrollIntoView({ behavior: "smooth" });
-      if (target.id === "copyBasket") copyText(basketPrompt(), target);
-      if (target.id === "copyRetell") {
-        const text = localStorage.getItem(KEYS.out) || "";
-        if (!text.trim()) {
-          toast("先在上面写下你的英文复述");
-          $("#retellInput")?.focus();
-        } else {
-          copyText(retellPrompt(), target).then(() => toast("批改 prompt 已复制"));
-        }
-      }
-      if (target.id === "copyTransfer") {
-        const text = localStorage.getItem(KEYS.transfer) || "";
-        if (!text.trim()) {
-          toast("先在上面写下你的迁移输出");
-          $("#transferInput")?.focus();
-        } else {
-          copyText(transferPrompt(), target).then(() => toast("批改 prompt 已复制"));
-        }
-      }
       if (target.classList.contains("rate")) {
         state.rate = parseFloat(target.dataset.rate);
         localStorage.setItem(KEYS.rate, String(state.rate));
@@ -1586,27 +1020,15 @@
 
     window.addEventListener("scroll", closePopovers, { passive: true });
 
-    $("#zhBtn").addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-zh");
-      $("#zhBtn").classList.toggle("on", !hidden);
-      localStorage.setItem(KEYS.zh, hidden ? "0" : "1");
+    $("#zhBtn").addEventListener("change", event => {
+      state.translation = event.target.value;
+      writeJSON(KEYS.translation, state.translation);
+      applyTranslation();
     });
 
     $("#fsUp").addEventListener("click", () => adjustFont(1));
     $("#fsDown").addEventListener("click", () => adjustFont(-1));
-    $("#retellInput").value = localStorage.getItem(KEYS.out) || "";
-    $("#retellInput").addEventListener("input", event => {
-      localStorage.setItem(KEYS.out, event.target.value);
-      flashSaved("retellSaved");
-    });
-    const transfer = $("#transferInput");
-    if (transfer) {
-      transfer.value = localStorage.getItem(KEYS.transfer) || "";
-      transfer.addEventListener("input", event => {
-        localStorage.setItem(KEYS.transfer, event.target.value);
-        flashSaved("transferSaved");
-      });
-    }
+
   }
 
   function adjustFont(delta) {
@@ -1617,26 +1039,10 @@
   }
 
   window.ImmersionReader = {
-    data,
-    state,
-    KEYS,
-    render,
-    readJSON,
-    writeJSON,
-    playSeg,
-    startRecording,
-    stopRecording,
-    renderRecordingControls,
-    enterDictation,
-    exitDictation,
-    diffWords,
-    enterBlind,
-    exitBlind,
-    askSegPrompt,
-    basketPrompt,
-    retellPrompt,
-    transferPrompt
+    data, state, KEYS, readJSON, writeJSON, playSeg, playSegSlow,
+    enterBlind, exitBlind, lookupTerm, applyTranslation, renderHeat
   };
+
   console.log(
     "%c📖 Immersion Reader%c compiled from segments.json — poke around: window.ImmersionReader",
     "color:#3b5bdb;font-weight:700",
